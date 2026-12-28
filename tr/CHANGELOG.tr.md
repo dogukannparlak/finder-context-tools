@@ -15,6 +15,7 @@
 - Boş alan menüsüne Şununla Aç, Yolu Kopyala alt menüsü (Tam Yol, Kaçışlı/Tırnaklı Yol, Yalnızca Ad), Sık Kullanılan Klasöre Taşı, Gizli Dosyaları Göster/Gizle ve özelleştirme için standart macOS Ayarlar penceresi.
 - Benzer Finder sağ tık uygulamaları ve aday özellikler araştırması (`docs/similar-apps.md`, `tr/similar-apps.tr.md`).
 - Özellik planına Yeni Dosya şablonları (`Şablon olarak kaydet`, `Yeni Dosya ›` alt menüsü, Finder tarzı çakışma numaralandırması, `Şablonları Yönet…`), Üst Klasöre Git, kurulu terminal/editör otomatik algılama, Kes & Taşı, isteğe bağlı Kalıcı Sil ve uzantıya göre komut gösterimi kuralları eklendi.
+- Faz faz uygulama yol haritası (`docs/roadmap.md`, `tr/roadmap.tr.md`).
 
 ### Değişenler
 

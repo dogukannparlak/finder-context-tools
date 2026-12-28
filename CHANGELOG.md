@@ -15,6 +15,7 @@
 - Open With in the folder background menu, Copy Path submenu (Full Path, Shell-Escaped Path, Name Only), Move to Favorite, Show/Hide Hidden Files, and a standard macOS Settings window for customization.
 - Research notes on similar Finder context-menu apps and candidate features in `docs/similar-apps.md` and `tr/similar-apps.tr.md`.
 - New File templates (`Save as template`, `New File ›` submenu, Finder-style conflict numbering, `Manage Templates…`), Go to Parent Folder, auto-detected terminals/editors, Cut & Move, opt-in Permanent Delete, and per-extension visibility rules in the feature plan.
+- Phased implementation roadmap in `docs/roadmap.md` and `tr/roadmap.tr.md`.
 
 ### Changed
 
