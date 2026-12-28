@@ -8,60 +8,60 @@
 
 Özelliklere geçmeden önce [future.tr.md](future.tr.md#açık-sorular) içindeki açık soruları prototiple doğrula.
 
-1. Xcode proje iskeletini kur: ana uygulama (`FinderContextTools`), `FinderSync` uzantısı, ortak çekirdek modül (`Shared`), `Swift Testing` test hedefi ve tek komutluk derleme/kurulum betiği (`scripts/build.sh`).
-2. `FIFinderSync` davranışını prototiple doğrula:
-   - Klasör, dosya ve klasör arka planında (`contextualMenuForContainer` / `contextualMenuForItems`) ana bağlam menüsü yerleşimi.
-   - Çoklu seçimde öğe komutlarının gizlenmesi.
-   - İzlenen kök kapsam (`/`, `~`, `/Volumes`).
-   - Ana uygulama ↔ uzantı iletişimi ve durum paylaşımı (özellikle ad-hoc ve Apple Development imzası altında App Group vs. dosya/URL şeması).
-3. `os.Logger` (dosya yolları maskeli) ve iki dilli (TR/EN) yerelleştirme altyapısını ekle.
+- [ ] Xcode proje iskeletini kur: ana uygulama (`FinderContextTools`), `FinderSync` uzantısı, ortak çekirdek modül (`Shared`), `Swift Testing` test hedefi ve tek komutluk derleme/kurulum betiği (`scripts/build.sh`).
+- [ ] `FIFinderSync` davranışını prototiple doğrula:
+  - [ ] Klasör, dosya ve klasör arka planında (`contextualMenuForContainer` / `contextualMenuForItems`) ana bağlam menüsü yerleşimi.
+  - [ ] Çoklu seçimde öğe komutlarının gizlenmesi.
+  - [ ] İzlenen kök kapsam (`/`, `~`, `/Volumes`).
+  - [ ] Ana uygulama ↔ uzantı iletişimi ve durum paylaşımı (özellikle ad-hoc ve Apple Development imzası altında App Group vs. dosya/URL şeması).
+- [ ] `os.Logger` (dosya yolları maskeli) ve iki dilli (TR/EN) yerelleştirme altyapısını ekle.
 
 ## Faz 1 — Sıfır Diyaloglu Temel Komutlar (MVP)
 
 Ek pencere açmadan doğrudan sağ tık menüsünden çalışan günlük komutlar.
 
-1. **Yolu Kopyala ›** — Tam Yol, Kaçışlı Yol ve Yalnızca Ad (klasör, klasör arka planı, dosya).
-2. **Terminal Aç** — Yapılandırılan terminalde açma (varsayılan `Terminal.app`) ve kurulu terminalleri otomatik tanıma (Ghostty, iTerm2, Warp, WezTerm, kitty, Alacritty, Terminal).
-3. **Şununla Aç ›** — Kurulu editör/IDE’leri otomatik tanıma (VS Code, Cursor, Windsurf, Zed, Xcode, JetBrains), klasör açabilen diğer uygulamalar ve **Diğer…** seçicisi.
-4. *(Önerilen)* Terminal ve sabit uygulama tercihlerini Faz 1’den itibaren canlı test edebilmek için sade bir Ayarlar penceresini bu fazda açmak.
+- [ ] **Yolu Kopyala ›** — Tam Yol, Kaçışlı Yol ve Yalnızca Ad (klasör, klasör arka planı, dosya).
+- [ ] **Terminal Aç** — Yapılandırılan terminalde açma (varsayılan `Terminal.app`) ve kurulu terminalleri otomatik tanıma (Ghostty, iTerm2, Warp, WezTerm, kitty, Alacritty, Terminal).
+- [ ] **Şununla Aç ›** — Kurulu editör/IDE’leri otomatik tanıma (VS Code, Cursor, Windsurf, Zed, Xcode, JetBrains), klasör açabilen diğer uygulamalar ve **Diğer…** seçicisi.
+- [ ] *(Önerilen)* Terminal ve sabit uygulama tercihlerini Faz 1’den itibaren canlı test edebilmek için sade bir Ayarlar penceresini bu fazda açmak.
 
 ## Faz 2 — Oluşturma Diyalogları ve Şablonlar
 
 `FinderSync` uzantısından ana uygulama pencerelerini tetikleme akışı.
 
-1. **Yeni Dosya…** penceresi — Hedef klasör gösterimi, odaklı dosya adı alanı, Tür seçici (`.txt`, `.md`, Uzantısız, Özel), ad çakışması uyarısı, Return/Esc kısayolları ve oluşturulan dosyayı Finder’da seçme.
-2. **Yeni Dosya ›** şablonları — **Şablon olarak kaydet** kutusu, tek tıkla boş dosya oluşturma, Finder tarzı çakışma numaralandırması (`notes 2.md`, `.env 2`) ve **Şablonları Yönet…**.
-3. **İçinde Yeni Klasör…** penceresi — Mevcut konumdan ayrılmadan sağ tıklanan klasörde alt klasör oluşturma ve çakışma kontrolü.
+- [ ] **Yeni Dosya…** penceresi — Hedef klasör gösterimi, odaklı dosya adı alanı, Tür seçici (`.txt`, `.md`, Uzantısız, Özel), ad çakışması uyarısı, Return/Esc kısayolları ve oluşturulan dosyayı Finder’da seçme.
+- [ ] **Yeni Dosya ›** şablonları — **Şablon olarak kaydet** kutusu, tek tıkla boş dosya oluşturma, Finder tarzı çakışma numaralandırması (`notes 2.md`, `.env 2`) ve **Şablonları Yönet…**.
+- [ ] **İçinde Yeni Klasör…** penceresi — Mevcut konumdan ayrılmadan sağ tıklanan klasörde alt klasör oluşturma ve çakışma kontrolü.
 
 ## Faz 3 — Taşıma İşlemleri ve İsteğe Bağlı Kalıcı Silme
 
 Durum tutan ve dosya sisteminde değişiklik yapan işlemler.
 
-1. **Kes** ve **Kesilen Öğeyi Buraya Taşı** — Paylaşılan taşıma tamponu, yalnız kuyruk doluyken görünme, ad çakışmasında üzerine yazmama ve taşıma sonrası tamponu temizleme.
-2. **Sık Kullanılana Taşı ›** — Ayarlarda kayıtlı hedef klasörlere çakışma korumalı tek tıkla taşıma.
-3. **Kalıcı Sil…** — Ayarlarda varsayılan kapalı (opt-in), geri alınamaz onay penceresi, Çöp Sepeti’ni atlayarak doğrudan silme.
+- [ ] **Kes** ve **Kesilen Öğeyi Buraya Taşı** — Paylaşılan taşıma tamponu, yalnız kuyruk doluyken görünme, ad çakışmasında üzerine yazmama ve taşıma sonrası tamponu temizleme.
+- [ ] **Sık Kullanılana Taşı ›** — Ayarlarda kayıtlı hedef klasörlere çakışma korumalı tek tıkla taşıma.
+- [ ] **Kalıcı Sil…** — Ayarlarda varsayılan kapalı (opt-in), geri alınamaz onay penceresi, Çöp Sepeti’ni atlayarak doğrudan silme.
 
 ## Faz 4 — Finder Sistem Entegrasyonları
 
 Finder’ın kendi pencere ve tercih durumuna dokunan (AppleEvent / Otomasyon izni gerektirebilecek) komutlar.
 
-1. **Üst Klasöre Git** — Yalnız klasör arka planında, `/` kökünde gizli, Finder’ın Geri düğmesi pasifken bile (ör. `open .` ile açılan pencereler) bir üst dizine çıkma.
-2. **Gizli Dosyaları Göster/Gizle** — Yalnız klasör arka planında, gizli dosyaları (`.env`, `.gitignore` vb.) açıp kapatma ve Finder görünümünü tazeleme.
+- [ ] **Üst Klasöre Git** — Yalnız klasör arka planında, `/` kökünde gizli, Finder’ın Geri düğmesi pasifken bile (ör. `open .` ile açılan pencereler) bir üst dizine çıkma.
+- [ ] **Gizli Dosyaları Göster/Gizle** — Yalnız klasör arka planında, gizli dosyaları (`.env`, `.gitignore` vb.) açıp kapatma ve Finder görünümünü tazeleme.
 
 ## Faz 5 — Tam Ayarlar Penceresi ve Uzantı Kuralları
 
 Standart macOS Ayarlar penceresini tamamlama (menü çubuğu simgesi yok; Dock üzerinden her zaman erişilebilir).
 
-1. Komut bazlı menü görünürlüğü anahtarları (isteğe bağlı **Kalıcı Sil…** dahil).
-2. **Uzantıya göre görünürlük kuralları** — Seçili dosya komutlarını belirli dosya uzantılarına göre gösterme veya gizleme.
-3. Varsayılan terminal, **Şununla Aç ›** sabit favoriler, dosya şablonları (ekle/sil/sırala) ve sık kullanılan taşıma hedefleri (ekle/sil/sırala) yönetimi.
-4. Uzantı etkinleştirme durumu göstergesi ve isteğe bağlı oturum açılışında başlatma (`SMAppService.mainApp`, varsayılan kapalı).
+- [ ] Komut bazlı menü görünürlüğü anahtarları (isteğe bağlı **Kalıcı Sil…** dahil).
+- [ ] **Uzantıya göre görünürlük kuralları** — Seçili dosya komutlarını belirli dosya uzantılarına göre gösterme veya gizleme.
+- [ ] Varsayılan terminal, **Şununla Aç ›** sabit favoriler, dosya şablonları (ekle/sil/sırala) ve sık kullanılan taşıma hedefleri (ekle/sil/sırala) yönetimi.
+- [ ] Uzantı etkinleştirme durumu göstergesi ve isteğe bağlı oturum açılışında başlatma (`SMAppService.mainApp`, varsayılan kapalı).
 
 ## Faz 6 — Kalite, Paketleme ve Dağıtım
 
-1. `Swift Testing` ile çekirdek mantık ve eksik TR/EN çeviri testleri, temiz `SwiftLint`, açık/koyu tema ve iki dilde görsel kontrol.
-2. `GitHub Actions` macOS CI, DMG + `SHA256SUMS` sürüm betiği, uygulama içi SHA-256 doğrulamalı güncelleyici (Sparkle yok) ve isteğe bağlı CLI yardımcısı (`enable` / `status`).
-3. [README.tr.md](README.tr.md), [AGENTS.tr.md](AGENTS.tr.md), [CHANGELOG.tr.md](CHANGELOG.tr.md) ve İngilizce eşlerinin derleme, çalıştırma ve test komutlarıyla güncellenmesi.
+- [ ] `Swift Testing` ile çekirdek mantık ve eksik TR/EN çeviri testleri, temiz `SwiftLint`, açık/koyu tema ve iki dilde görsel kontrol.
+- [ ] `GitHub Actions` macOS CI, DMG + `SHA256SUMS` sürüm betiği, uygulama içi SHA-256 doğrulamalı güncelleyici (Sparkle yok) ve isteğe bağlı CLI yardımcısı (`enable` / `status`).
+- [ ] [README.tr.md](README.tr.md), [AGENTS.tr.md](AGENTS.tr.md), [CHANGELOG.tr.md](CHANGELOG.tr.md) ve İngilizce eşlerinin derleme, çalıştırma ve test komutlarıyla güncellenmesi.
 
 ## Erken Takip Edilecek Temel Riskler
 
