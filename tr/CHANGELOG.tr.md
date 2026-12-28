@@ -17,7 +17,6 @@
 
 - Tüm öğe komutları yalnızca tek öğe seçiliyken görünür, çoklu seçimde gizlenir.
 - Terminal Aç yapılandırılabilir terminal uygulamasını (varsayılan Terminal.app) destekler; klasör ve boş alan menülerinde yer alır (dosya menüsünden çıkarıldı).
-- Şununla Aç hem klasör hem dosya menüsünde yer alır.
 - Planlanan uygulama komutları doğrudan Finder sağ tık menüsünde görünür.
 - Klasör, boş alan ve dosya menüleri mevcut Finder ekran görüntülerine göre düzenlendi.
 - Özellik planı klasör, boş alan ve dosya bölümlerine ayrıldı, pencere tanımları üst başlığa taşındı ve Finder’da zaten bulunan komutlar plandan çıkarıldı.

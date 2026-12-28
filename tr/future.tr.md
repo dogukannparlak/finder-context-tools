@@ -8,7 +8,7 @@ Komutlar doğrudan Finder’ın ana sağ tık menüsünde görünür. Öğe komu
 
 | Komut | Klasör | Boş Alan | Dosya |
 | --- | :---: | :---: | :---: |
-| **Şununla Aç ›** | Evet | — | Evet |
+| **Şununla Aç ›** | Evet | — | — |
 | **Yolu Kopyala** | Evet | Evet | Evet |
 | **Yeni Dosya…** | Evet | Evet | — |
 | **İçinde Yeni Klasör…** | Evet | — | — |
@@ -36,7 +36,6 @@ Komutlar doğrudan Finder’ın ana sağ tık menüsünde görünür. Öğe komu
 
 [Referans ekran görüntüsü](../docs/references/finder-file-context-menu.png)
 
-- **Şununla Aç ›** — Seçili dosyayı açabilen uygulamaları ada göre listeler. **Diğer…** uygulama seçicisini açar. Seçilen uygulama dosyayı açar.
 - **Yolu Kopyala** — Seçili dosyanın tam yolunu düz metin olarak panoya kopyalar.
 
 ## Pencereler

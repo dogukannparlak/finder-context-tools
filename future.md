@@ -8,7 +8,7 @@ Commands appear directly in Finder’s main context menu. All item commands appe
 
 | Command | Folder | Folder Background | File |
 | --- | :---: | :---: | :---: |
-| **Open With ›** | Yes | — | Yes |
+| **Open With ›** | Yes | — | — |
 | **Copy Path** | Yes | Yes | Yes |
 | **New File…** | Yes | Yes | — |
 | **New Folder Inside…** | Yes | — | — |
@@ -36,7 +36,6 @@ Commands appear directly in Finder’s main context menu. All item commands appe
 
 [Reference screenshot](docs/references/finder-file-context-menu.png)
 
-- **Open With ›** — Lists applications that can open the selected file, sorted by name. **Other…** opens the application picker. The chosen application opens the file.
 - **Copy Path** — Copies the selected file’s full path to the clipboard as plain text.
 
 ## Dialogs
