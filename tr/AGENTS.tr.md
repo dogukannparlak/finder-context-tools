@@ -1,4 +1,4 @@
-[English](AGENTS.md) · **Türkçe**
+[English](../AGENTS.md) · **Türkçe**
 
 # Finder Context Tools
 
@@ -14,7 +14,7 @@ Finder sağ tık menüsü işlemleri için bir macOS aracı. Güncel özellik ka
 
 ## Katkılar
 
-- Proje yapısı, belgeler, sürümleme ve Git kuralları için [proje-baslat skill’ini](../../../.agents/skills/proje-baslat/SKILL.md) izle.
+- Proje yapısı, belgeler, sürümleme ve Git kuralları için [proje-baslat skill’ini](../../../../.agents/skills/proje-baslat/SKILL.md) izle.
 - İngilizce ve Türkçe belge eşlerini aynı değişiklikte güncelle.
 - Kodda İngilizce tanımlayıcılar ve gerektiğinde Türkçe yorumlar kullan.
 - Kullanıcıya yansıyan değişiklikleri [CHANGELOG.tr.md](CHANGELOG.tr.md) dosyasındaki **Yayımlanmamış** bölümüne ekle.

@@ -1,4 +1,4 @@
-**English** · [Türkçe](AGENTS.tr.md)
+**English** · [Türkçe](tr/AGENTS.tr.md)
 
 # Finder Context Tools
 

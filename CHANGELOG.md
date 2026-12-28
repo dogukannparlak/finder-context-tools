@@ -1,4 +1,4 @@
-**English** · [Türkçe](CHANGELOG.tr.md)
+**English** · [Türkçe](tr/CHANGELOG.tr.md)
 
 # Changelog
 
@@ -11,10 +11,13 @@
 - Context-menu layout and interaction details for each Finder selection.
 - A command to create a subfolder inside the right-clicked folder.
 - Missing language counterparts for the feature plan, agent instructions, and changelog.
+- Copy Path in the folder background menu, a command overview table, and an open questions section in the feature plan.
 
 ### Changed
 
-- Copy Path is available only for a single file or folder selection.
+- All item commands apply only to single-item selections and are hidden for multi-item selections.
+- Open Terminal supports a configurable terminal application (defaulting to Terminal.app) and notes why built-in folder terminal services are omitted.
 - Planned app commands appear directly in Finder’s context menu.
 - Refined the folder, background, and file menus using screenshots of the current Finder setup.
-- Organized planned commands by folder, background, and file context and omitted existing Finder commands from the feature plan.
+- Organized planned commands by folder, background, and file context, moved dialog specifications to a top-level section, and omitted existing Finder commands from the feature plan.
+- Moved Turkish documentation into `tr/` and updated cross-language and reference links.

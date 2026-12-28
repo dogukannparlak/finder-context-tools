@@ -1,4 +1,4 @@
-**English** · [Türkçe](README.tr.md)
+**English** · [Türkçe](tr/README.tr.md)
 
 # Finder Context Tools
 
