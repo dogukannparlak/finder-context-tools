@@ -16,7 +16,8 @@
 ### Changed
 
 - All item commands apply only to single-item selections and are hidden for multi-item selections.
-- Open Terminal supports a configurable terminal application (defaulting to Terminal.app) and notes why built-in folder terminal services are omitted.
+- Open Terminal supports a configurable terminal application (defaulting to Terminal.app) and is available for folders and folder backgrounds (removed from files).
+- Open With is included for both folders and files.
 - Planned app commands appear directly in Finder’s context menu.
 - Refined the folder, background, and file menus using screenshots of the current Finder setup.
 - Organized planned commands by folder, background, and file context, moved dialog specifications to a top-level section, and omitted existing Finder commands from the feature plan.

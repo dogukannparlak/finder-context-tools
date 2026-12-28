@@ -8,11 +8,11 @@ Commands appear directly in Finder’s main context menu. All item commands appe
 
 | Command | Folder | Folder Background | File |
 | --- | :---: | :---: | :---: |
-| **Open With ›** | Yes | — | — |
+| **Open With ›** | Yes | — | Yes |
 | **Copy Path** | Yes | Yes | Yes |
 | **New File…** | Yes | Yes | — |
 | **New Folder Inside…** | Yes | — | — |
-| **Open Terminal** | — | Yes | Yes |
+| **Open Terminal** | Yes | Yes | — |
 
 ## Folder
 
@@ -22,8 +22,7 @@ Commands appear directly in Finder’s main context menu. All item commands appe
 - **Copy Path** — Copies the selected folder’s full path to the clipboard as plain text.
 - **New File…** — Creates a file inside the folder that was right-clicked. Opens the [file creation dialog](#file-creation-dialog) targeting that folder.
 - **New Folder Inside…** — Opens the [new folder dialog](#new-folder-dialog) targeting the right-clicked folder.
-
-> Built-in Finder commands shown in the reference screenshot (such as macOS’s **New Terminal at Folder** service) are omitted from this plan.
+- **Open Terminal** — Opens the configured terminal (defaulting to Terminal.app) with the selected folder as its working directory.
 
 ## Folder Background
 
@@ -37,8 +36,8 @@ Commands appear directly in Finder’s main context menu. All item commands appe
 
 [Reference screenshot](docs/references/finder-file-context-menu.png)
 
+- **Open With ›** — Lists applications that can open the selected file, sorted by name. **Other…** opens the application picker. The chosen application opens the file.
 - **Copy Path** — Copies the selected file’s full path to the clipboard as plain text.
-- **Open Terminal** — Opens the configured terminal (defaulting to Terminal.app) in the folder containing the file.
 
 ## Dialogs
 

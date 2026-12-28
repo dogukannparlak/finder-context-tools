@@ -8,11 +8,11 @@ Komutlar doğrudan Finder’ın ana sağ tık menüsünde görünür. Öğe komu
 
 | Komut | Klasör | Boş Alan | Dosya |
 | --- | :---: | :---: | :---: |
-| **Şununla Aç ›** | Evet | — | — |
+| **Şununla Aç ›** | Evet | — | Evet |
 | **Yolu Kopyala** | Evet | Evet | Evet |
 | **Yeni Dosya…** | Evet | Evet | — |
 | **İçinde Yeni Klasör…** | Evet | — | — |
-| **Terminal Aç** | — | Evet | Evet |
+| **Terminal Aç** | Evet | Evet | — |
 
 ## Klasör
 
@@ -22,8 +22,7 @@ Komutlar doğrudan Finder’ın ana sağ tık menüsünde görünür. Öğe komu
 - **Yolu Kopyala** — Seçili klasörün tam yolunu düz metin olarak panoya kopyalar.
 - **Yeni Dosya…** — Sağ tıklanan klasörün içinde dosya oluşturur. Hedef klasörle [dosya oluşturma penceresini](#dosya-oluşturma-penceresi) açar.
 - **İçinde Yeni Klasör…** — Sağ tıklanan klasör için [yeni klasör penceresini](#yeni-klasör-penceresi) açar.
-
-> Referans ekran görüntüsünde zaten bulunan yerleşik Finder komutları (ör. macOS’un **Klasörde Yeni Terminal** servisi) bu planın dışında bırakıldı.
+- **Terminal Aç** — Yapılandırılan terminali (varsayılan olarak Terminal.app) seçili klasörü çalışma dizini yaparak açar.
 
 ## Boş Alan
 
@@ -37,8 +36,8 @@ Komutlar doğrudan Finder’ın ana sağ tık menüsünde görünür. Öğe komu
 
 [Referans ekran görüntüsü](../docs/references/finder-file-context-menu.png)
 
+- **Şununla Aç ›** — Seçili dosyayı açabilen uygulamaları ada göre listeler. **Diğer…** uygulama seçicisini açar. Seçilen uygulama dosyayı açar.
 - **Yolu Kopyala** — Seçili dosyanın tam yolunu düz metin olarak panoya kopyalar.
-- **Terminal Aç** — Yapılandırılan terminali (varsayılan olarak Terminal.app) dosyanın bulunduğu klasörde açar.
 
 ## Pencereler
 
