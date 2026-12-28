@@ -21,7 +21,7 @@ A macOS utility (`FinderSync` extension + Settings window) for Finder context-me
 
 - Follow the [proje-baslat skill](../../../.agents/skills/proje-baslat/SKILL.md) for project structure, documentation, versioning, and Git conventions.
 - Update the English and Turkish versions of each document in the same change.
-- Run the [agents-md-updater skill](../../../.agents/skills/agents-md-updater/SKILL.md) after structural changes (new targets, folders, build/test commands, or repo rules).
+- Run the [agents-md skill](../../../.agents/skills/agents-md/SKILL.md) after structural changes (new targets, folders, build/test commands, or repo rules).
 - Use English identifiers and Turkish code comments when comments are needed.
 - Record user-facing changes under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
 - Verify local documentation links. Run the relevant build and tests after code changes.
