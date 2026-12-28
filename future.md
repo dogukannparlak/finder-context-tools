@@ -31,7 +31,7 @@ Finder’da öğe seçimi ve boş alan için komutların nerede görünebildiği
 
 ## Menü taslağı
 
-Doğukan’ın Mac’inden gelen üç ekran görüntüsü yerleşik komutlar için referans. Uygulamanın komutları Finder’ın ana sağ tık menüsünde, yerleşik komutlarla aynı seviyede ayrı satırlar olarak görünür. Yalnız tıklanan yere ve seçime uygun komutlar gösterilir. Bir klasöre sağ tıklandığında örnek görünüm:
+Doğukan’ın Mac’inden gelen ekran görüntüleri yerleşik komutlar için referans ([klasör](docs/references/finder-folder-context-menu.png), [boş alan](docs/references/finder-background-context-menu.png), [dosya](docs/references/finder-file-context-menu.png)). Uygulamanın komutları Finder’ın ana sağ tık menüsünde, yerleşik komutlarla aynı seviyede ayrı satırlar olarak görünür. Yalnız tıklanan yere ve seçime uygun komutlar gösterilir. Bir klasöre sağ tıklandığında örnek görünüm:
 
 ```text
 Yeni Sekmede Aç
