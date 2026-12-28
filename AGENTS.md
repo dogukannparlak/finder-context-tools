@@ -1,8 +1,10 @@
+**English** · [Türkçe](AGENTS.tr.md)
+
 # Finder Context Tools
 
 ## Purpose
 
-A macOS utility for Finder context-menu actions. See `future.md` for the current feature scope.
+A macOS utility for Finder context-menu actions. See [future.md](future.md) for the current feature scope.
 
 ## Project phase
 
@@ -12,9 +14,10 @@ A macOS utility for Finder context-menu actions. See `future.md` for the current
 
 ## Contributions
 
-- Keep the English and Turkish READMEs aligned.
+- Follow the [proje-baslat skill](../../../.agents/skills/proje-baslat/SKILL.md) for project structure, documentation, versioning, and Git conventions.
+- Update the English and Turkish versions of each document in the same change.
 - Use English identifiers and Turkish code comments when comments are needed.
-- Record user-facing changes under `[Unreleased]` in `CHANGELOG.md`.
+- Record user-facing changes under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
 - Verify local documentation links. Run the relevant build and tests after code changes.
 - Keep secrets and personal data out of Git.
 
