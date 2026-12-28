@@ -12,3 +12,4 @@
 ### Changed
 
 - Copy Path is available only for a single file or folder selection.
+- Planned app commands appear directly in Finder’s context menu.

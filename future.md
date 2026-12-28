@@ -31,23 +31,27 @@ Finder’da öğe seçimi ve boş alan için komutların nerede görünebildiği
 
 ## Menü taslağı
 
-Finder sağ tık menüsünde uygulamanın komutları **Finder Context Tools** adlı bir alt menüde toplanır. Alt menü açıldığında yalnız o seçime uygun komutlar görünür. Örneğin bir klasöre sağ tıklanınca menü şöyle açılır:
+Uygulamanın komutları Finder’ın ana sağ tık menüsünde, yerleşik komutlarla aynı seviyede ayrı satırlar olarak görünür. Yalnız tıklanan yere ve seçime uygun komutlar gösterilir. Bir klasöre sağ tıklandığında örnek görünüm:
 
 ```text
-Finder Context Tools ›
-├ Yolu Kopyala
-├ Yeni Dosya…
-├ İçinde Yeni Klasör…
-├ Birlikte Aç ›
-└ Terminal Aç
+Aç
+Bilgi Ver
+──────────────
+Yolu Kopyala
+Yeni Dosya…
+İçinde Yeni Klasör…
+Birlikte Aç ›
+Terminal Aç
 ```
 
-| Sağ tıklanan yer | Alt menüde görünen komutlar |
+Yukarıdaki yerleşik komutlar örnektir. **Birlikte Aç ›** satırı uygulama listesini açar.
+
+| Sağ tıklanan yer | Ana menüye eklenen komutlar |
 | --- | --- |
 | Klasörün boş alanı | Yeni Dosya… · Terminal Aç |
 | Tek dosya | Yolu Kopyala · Birlikte Aç › · Terminal Aç |
 | Tek klasör | Yolu Kopyala · Yeni Dosya… · İçinde Yeni Klasör… · Birlikte Aç › · Terminal Aç |
-| Birden fazla dosya veya klasör | Uygulamanın alt menüsü gizlenir |
+| Birden fazla dosya veya klasör | Finder’ın yerleşik komutları |
 
 ### Komut seçilince ne olur?
 
@@ -57,4 +61,4 @@ Finder Context Tools ›
 4. **Birlikte Aç ›** bir uygulama listesi açar. Örneğin bir PDF için **Önizleme** ve diğer uyumlu uygulamalar, bir klasör için kuruluysa **Visual Studio Code** gibi klasörü girdi olarak açabilen uygulamalar görünür. Belgenin varsayılan uygulaması listede başta, diğerleri ada göre sıralanır. Sondaki **Diğer…** sistem uygulama seçicisini açar. Bir uygulama seçilince öğe doğrudan o uygulamada açılır.
 5. **Terminal Aç** Terminal uygulamasını doğrudan açar. Çalışma dizini tıklanan klasör, dosyanın üst klasörü veya boş alanda açık olan klasördür. Menü konumu kullanılamıyorsa kısa bir hata gösterilir.
 
-Alt menünün Finder’daki yeri ve boş alanda görünebilmesi prototiple doğrulanacak. Terminal uygulaması ve dosya türleri bu taslaktaki başlangıç seçimleridir.
+Komutların Finder menüsündeki konumu, yerleşik **Birlikte Aç** satırıyla ilişki ve boş alanda görünürlük prototiple doğrulanacak. Terminal uygulaması ve dosya türleri bu taslaktaki başlangıç seçimleridir.
