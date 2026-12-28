@@ -14,3 +14,4 @@
 - Copy Path is available only for a single file or folder selection.
 - Planned app commands appear directly in Finder’s context menu.
 - Refined the folder, background, and file menus using screenshots of the current Finder setup.
+- Organized planned commands by folder, background, and file context and omitted existing Finder commands from the feature plan.
