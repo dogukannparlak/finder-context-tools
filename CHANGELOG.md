@@ -12,6 +12,7 @@
 - A command to create a subfolder inside the right-clicked folder.
 - Missing language counterparts for the feature plan, agent instructions, and changelog.
 - Copy Path in the folder background menu, a command overview table, and an open questions section in the feature plan.
+- Open With in the folder background menu, Copy Path submenu (Full Path, Shell-Escaped Path, Name Only), Move to Favorite, Show/Hide Hidden Files, and a standard macOS Settings window for customization.
 
 ### Changed
 

@@ -12,6 +12,7 @@
 - Sağ tıklanan klasörün içinde alt klasör oluşturma komutu.
 - Özellik taslağı, ajan talimatları ve değişiklik geçmişi için eksik dil eşleri.
 - Boş alan menüsüne Yolu Kopyala komutu, özellik planına komut özeti tablosu ve açık sorular bölümü.
+- Boş alan menüsüne Şununla Aç, Yolu Kopyala alt menüsü (Tam Yol, Kaçışlı/Tırnaklı Yol, Yalnızca Ad), Sık Kullanılan Klasöre Taşı, Gizli Dosyaları Göster/Gizle ve özelleştirme için standart macOS Ayarlar penceresi.
 
 ### Değişenler
 
