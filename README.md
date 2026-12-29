@@ -4,9 +4,17 @@
 
 <img width="96" alt="Finder Context Tools" src="docs/logo.svg">
 
-A macOS utility with 11 Finder context-menu commands.
+A macOS utility with a customizable Finder context menu.
 
 The app supports copying paths (full, shell-escaped, or name only), creating files (including saved templates) and subfolders, opening folders with auto-detected editors or pinned apps, opening a configured terminal, navigating to the parent folder, Cut & Move, moving items to favorite folders, toggling hidden files, opt-in permanent delete, and managing preferences (including per-extension rules) in a standard macOS settings window. See [the feature plan](future.md) for behavior and open design questions, and [the implementation roadmap](docs/roadmap.md) for the phased build order.
+
+## New menu preview
+
+1. Run `scripts/build.sh preview` and enable Finder Context Tools Preview in **General → Manage Extensions**.
+2. Right-click a folder or its background and select **New (Preview) → Code File → Python**. Alternatively use **New → Try in Folder** in the preview.
+3. Name the file last. Automatic naming needs Accessibility and Finder Automation permissions for the preview. Press Return on the selected item if editing does not start. Escape keeps the default name. Finder may hide names starting with a dot.
+
+In **New**, drag rows to reorder, toggle visibility and pin types to the top level. **Add** supports custom extensions, icons and text templates. The preview has independent settings. Both menus appear if the installed extension is also active.
 
 ## Setup and verification
 

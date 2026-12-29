@@ -24,7 +24,7 @@ package enum Command: String, Codable, CaseIterable, Sendable {
         switch self {
         case .openWith: label("Open With", "Birlikte Aç")
         case .copy: label("Copy Path", "Yolu Kopyala")
-        case .newFile: label("New File", "Yeni Dosya")
+        case .newFile: label("New", "Yeni")
         case .newFolder: label("New Folder Inside…", "İçinde Yeni Klasör…")
         case .terminal: label("Open Terminal", "Terminal Aç")
         case .parent: label("Go to Parent Folder", "Üst Klasöre Git")
@@ -56,6 +56,7 @@ package struct Preferences: Codable {
     package var pinned: [URL] = []
     package var favorites: [URL] = []
     package var templates: [String] = []
+    var menuLayout: MenuLayout?
     package var rules: [Command: Rule] = [:]
     package var queued: Item?
     package init() {}
@@ -69,7 +70,8 @@ package struct Preferences: Codable {
         case .parent: return context == .background && url.path != "/"
         case .hidden: return context == .background
         case .paste: return queued != nil
-        case .newFolder, .cut, .favorite, .delete: return context == .folder
+        case .newFolder: return false
+        case .cut, .favorite, .delete: return context == .folder
         default: return true
         }
     }
@@ -177,4 +179,9 @@ package enum Store {
         }
         return request
     }
+}
+
+package enum Build {
+    package static var preview: Bool { Bundle.main.bundleIdentifier?.contains(".Preview") == true }
+    package static var scheme: String { preview ? "fct-preview" : "fct-action" }
 }

@@ -1,4 +1,5 @@
 import FinderSync
+import UniformTypeIdentifiers
 import Shared
 import OSLog
 
@@ -33,7 +34,7 @@ final class FinderExtension: FIFinderSync {
         requests.removeAll(keepingCapacity: true)
         let menu = NSMenu()
         for command in Command.allCases where prefs.visible(command, at: url, in: context) {
-            populate(menu, command, url, prefs)
+            if !Build.preview || command == .newFile { populate(menu, command, url, prefs) }
         }
         return menu.items.isEmpty ? nil : menu
     }
@@ -60,12 +61,14 @@ final class FinderExtension: FIFinderSync {
             sub.addItem(.separator())
             add(label("Other…", "Diğer…"), to: sub)
         case .newFile:
-            add(command.title + "…", to: prefs.templates.isEmpty ? menu : sub)
-            guard !prefs.templates.isEmpty else { return }
-            sub.addItem(.separator())
-            for name in prefs.templates { add(name, name, to: sub) }
-            sub.addItem(.separator())
-            add(label("Manage Templates…", "Şablonları Yönet…"), "/", to: sub)
+            let title = command.title + (Build.preview ? label(" (Preview)", " (Önizleme)") : "")
+            let parent = menu.addItem(withTitle: title, action: nil, keyEquivalent: "")
+            parent.image = NSImage(systemSymbolName: "plus.circle", accessibilityDescription: nil)
+            parent.submenu = sub
+            NewMenu.fill(sub, preferences: prefs) { title, key, target in
+                add(title, key, to: target)
+            }
+            return
         case .favorite:
             for folder in prefs.favorites { add(folder.path, folder.path, to: sub) }
             if prefs.favorites.isEmpty { add(label("Add Destination…", "Hedef Ekle…"), to: sub) }
@@ -90,7 +93,7 @@ final class FinderExtension: FIFinderSync {
         do {
             let token = UUID()
             try Store.save(request, key: token.uuidString)
-            guard let link = URL(string: "fct-action://run/" + token.uuidString) else { return }
+            guard let link = URL(string: Build.scheme + "://run/" + token.uuidString) else { return }
             let host = Bundle.main.bundleURL.deletingLastPathComponent()
                 .deletingLastPathComponent().deletingLastPathComponent()
             NSWorkspace.shared.open([link], withApplicationAt: host, configuration: .init()) { _, error in

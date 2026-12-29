@@ -4,9 +4,17 @@
 
 <img width="96" alt="Finder Context Tools" src="../docs/logo.svg">
 
-Finder sağ tık menüsüne 11 dosya ve klasör komutu ekleyen macOS uygulaması.
+Finder sağ tık menüsüne dosya ve klasör komutları ekleyen macOS uygulaması.
 
 Uygulama yol kopyalama (tam yol, kaçışlı yol veya yalnızca ad), dosya (kayıtlı şablonlar dahil) ve alt klasör oluşturma, klasörleri otomatik algılanan editörlerle veya sabit uygulamalarla açma, yapılandırılan terminali açma, üst klasöre gitme, Kes & Taşı, öğeleri sık kullanılan klasörlere taşıma, gizli dosyaları açıp kapatma, isteğe bağlı kalıcı silme ve tercihleri (uzantı kuralları dahil) standart bir macOS ayarlar penceresinde yönetme işlemlerini kapsıyor. Davranışlar ve açık tasarım kararları [future.tr.md](future.tr.md), faz faz uygulama sırası ise [roadmap.tr.md](roadmap.tr.md) dosyasında.
+
+## Yeni menüsü önizlemesi
+
+1. `scripts/build.sh preview` ile ayrı uygulamayı açın. **Genel → Uzantıları Yönet** bölümünde Finder Context Tools Preview’ı etkinleştirin.
+2. Finder’da klasöre veya boş alana sağ tıklayıp **Yeni (Önizleme) → Kod Dosyası → Python** seçin. Alternatif olarak **Yeni → Klasörde Dene** ile hedef seçin.
+3. Adı en son verin. Finder’da otomatik adlandırma için önizlemeye Erişilebilirlik ve Finder Otomasyon izni gerekir. Alan açılmazsa seçili öğede Return’e basın. Esc varsayılan adı korur. Noktayla başlayan öğeler Finder’da gizli olabilir.
+
+**Yeni** sekmesinde satırları sürükleyin, gösterin veya gizleyin. Raptiye bir türü ana menüye alır. **Ekle** özel uzantılar, simgeler ve içerikli metin şablonları sunar. Önizleme kendi ayarlarını kullanır. Kurulu sürüm ayrıca etkinse iki menü birlikte görünür.
 
 ## Kurulum ve doğrulama
 

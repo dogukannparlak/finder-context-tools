@@ -7,7 +7,6 @@ struct PreferencesView: View {
     @ObservedObject var model: Controller
     @State private var enabled = FIFinderSyncController.isExtensionEnabled
     @State private var login = SMAppService.mainApp.status == .enabled
-    @State private var name = ""
     @AppStorage("automaticUpdates") private var automatic = true
     @State private var checking = false
 
@@ -27,12 +26,8 @@ struct PreferencesView: View {
                     }
                 }
             }
-            Tab(label("Templates", "Şablonlar"), systemImage: "doc", value: 3) {
-                list($model.prefs.templates, display: templateName) {
-                    TextField("notes.md", text: $name)
-                    Button(label("Add", "Ekle")) { model.prefs.templates.append(name); name = "" }
-                        .disabled(!Files.valid(name) || model.prefs.templates.contains(name))
-                }
+            Tab(Command.newFile.title, systemImage: "plus.circle", value: 3) {
+                MenuSettings(model: model)
             }
             Tab(label("Destinations", "Hedefler"), systemImage: "folder", value: 4) {
                 list($model.prefs.favorites, display: folderPath) {
@@ -61,6 +56,7 @@ struct PreferencesView: View {
                         .foregroundStyle(enabled ? Color.green : Color.orange)
                 }
                 Toggle(label("Launch at login", "Oturum açıldığında başlat"), isOn: $login)
+                    .disabled(Build.preview)
                     .onChange(of: login) { _, value in changeLogin(value) }
             }
             Section {
@@ -75,19 +71,21 @@ struct PreferencesView: View {
                     }
                 }
             }
-            Section {
-                Toggle(label("Check for updates daily", "Güncellemeleri her gün denetle"), isOn: $automatic)
-                    .onChange(of: automatic) { _, enabled in
-                        if enabled { Updates.start() } else { Updates.stop() }
-                    }
-                LabeledContent("Finder Context Tools " + Updates.version) {
-                    Button(label("Check for Updates…", "Güncellemeleri Denetle…")) {
-                        checking = true
-                        Task {
-                            defer { checking = false }
-                            do { try await Updates.check() } catch { model.present(error) }
+            if !Build.preview {
+                Section {
+                    Toggle(label("Check for updates daily", "Güncellemeleri her gün denetle"), isOn: $automatic)
+                        .onChange(of: automatic) { _, enabled in
+                            if enabled { Updates.start() } else { Updates.stop() }
                         }
-                    }.disabled(checking)
+                    LabeledContent("Finder Context Tools " + Updates.version) {
+                        Button(label("Check for Updates…", "Güncellemeleri Denetle…")) {
+                            checking = true
+                            Task {
+                                defer { checking = false }
+                                do { try await Updates.check() } catch { model.present(error) }
+                            }
+                        }.disabled(checking)
+                    }
                 }
             }
         }.formStyle(.grouped)
@@ -106,7 +104,7 @@ struct PreferencesView: View {
     private var commands: some View {
         Form {
             Section(label("Menu visibility", "Menü görünürlüğü")) {
-                ForEach(Command.allCases, id: \.self) { command in
+                ForEach(Command.allCases.filter { $0 != .newFolder }, id: \.self) { command in
                     Toggle(command.title, isOn: Binding(get: { !model.prefs.disabled.contains(command) }, set: {
                         if $0 { model.prefs.disabled.remove(command) } else { model.prefs.disabled.insert(command) }
                     }))
@@ -130,7 +128,6 @@ struct PreferencesView: View {
         }.formStyle(.grouped)
     }
 
-    private func templateName(_ value: String) -> String { value }
     private func folderPath(_ value: URL) -> String { value.path }
 
     private func pin(_ url: URL) {

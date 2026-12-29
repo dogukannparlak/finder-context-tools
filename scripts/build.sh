@@ -7,14 +7,23 @@ identity=-
 if [[ -n "$FCT_TEAM" ]]; then identity="Apple Development"; team=$FCT_TEAM; else export FCT_TEAM=LOCALBUILD; fi
 xcodegen generate
 mode=${1:-install}
+extra=("FCT_SCHEME=fct-action")
+if [[ $mode == preview || $mode == preview-build ]]; then
+  extra=("FCT_SUFFIX=.Preview" "FCT_LABEL= Preview" "FCT_SCHEME=fct-preview")
+fi
+scheme=FinderContextTools
 action=build
 config=Release
-if [[ $mode == test ]]; then action=test; config=Debug; fi
-xcodebuild -quiet -scheme FinderContextTools -configuration "$config" -destination 'platform=macOS' \
-  -derivedDataPath DerivedData DEVELOPMENT_TEAM="${team:-}" CODE_SIGN_IDENTITY="$identity" FCT_TEAM="$FCT_TEAM" "$action"
+if [[ $mode == test ]]; then action=test; config=Debug; scheme=CoreTests; fi
+xcodebuild -quiet -scheme "$scheme" -configuration "$config" -destination 'platform=macOS' \
+  -derivedDataPath DerivedData DEVELOPMENT_TEAM="${team:-}" CODE_SIGN_IDENTITY="$identity" FCT_TEAM="$FCT_TEAM" "${extra[@]}" "$action"
 app=FinderContextTools.app
 case "$mode" in
-  test|build) exit 0 ;;
+  test|build|preview-build) exit 0 ;;
+  preview)
+    bundle="$PWD/DerivedData/Build/Products/Release/$app"
+    pluginkit -a "$bundle/Contents/PlugIns/FinderIntegration.appex"
+    open "$bundle" ;;
   install|run)
     if [[ -e /Applications/$app ]]; then echo "Already installed. Move the previous copy first."; exit 1; fi
     ditto "DerivedData/Build/Products/Release/$app" "/Applications/$app"

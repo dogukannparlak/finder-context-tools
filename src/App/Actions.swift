@@ -21,13 +21,9 @@ extension Controller {
             try Item(folder).move(into: destination)
         case .delete:
             try confirmDeletion(Item(folder))
-        case .newFolder:
-            create(in: folder, directory: true)
+        case .newFolder: break
         case .newFile:
-            if let name = request.argument {
-                guard prefs.templates.contains(name) else { section = 3; settings(); return }
-                reveal(try Files.create(in: folder, name: name, numbered: true))
-            } else { create(in: folder, directory: false) }
+            if let key = request.argument { try create(key, in: folder) }
         case .openWith:
             let app = request.argument.map { URL(fileURLWithPath: $0) } ?? pick(application: true)
             if let app { launch(app, folder) }

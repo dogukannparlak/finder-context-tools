@@ -3,5 +3,5 @@
 <plist version="1.0"><dict>
 
 <key>com.apple.security.application-groups</key>
-<array><string>$(FCT_TEAM).FinderContextTools</string></array>
+<array><string>$(FCT_TEAM).FinderContextTools$(FCT_SUFFIX)</string></array>
 </dict></plist>

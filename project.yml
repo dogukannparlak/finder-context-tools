@@ -9,6 +9,7 @@ settings:
   OTHER_SWIFT_FLAGS: "$(inherited) -package-name ContextTools"
   MARKETING_VERSION: "${FCT_VERSION}"
   CURRENT_PROJECT_VERSION: 2
+  FCT_SCHEME: fct-action
   FCT_TEAM: "${FCT_TEAM}"
   CODE_SIGN_STYLE: Manual
   CODE_SIGN_IDENTITY: "-"
@@ -26,18 +27,18 @@ targets:
     platform: macOS
     sources: [src/App]
     settings:
-      PRODUCT_BUNDLE_IDENTIFIER: com.dogukannparlak.FinderContextTools
+      PRODUCT_BUNDLE_IDENTIFIER: com.dogukannparlak.FinderContextTools$(FCT_SUFFIX)
       CODE_SIGN_ENTITLEMENTS: config/App.entitlements
     info:
       path: config/App.plist
       properties:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
-        CFBundleDisplayName: Finder Context Tools
-        FCTGroup: "$(FCT_TEAM).FinderContextTools"
+        CFBundleDisplayName: Finder Context Tools$(FCT_LABEL)
+        FCTGroup: "$(FCT_TEAM).FinderContextTools$(FCT_SUFFIX)"
         CFBundleIconFile: AppIcon
         NSAppleEventsUsageDescription: Navigate Finder windows and toggle hidden files.
         CFBundleURLTypes:
-          - CFBundleURLSchemes: [fct-action]
+          - CFBundleURLSchemes: ["$(FCT_SCHEME)"]
             CFBundleURLName: Finder Action
     dependencies:
       - target: Shared
@@ -48,14 +49,14 @@ targets:
     platform: macOS
     sources: [src/Extension]
     settings:
-      PRODUCT_BUNDLE_IDENTIFIER: com.dogukannparlak.FinderContextTools.Sync
+      PRODUCT_BUNDLE_IDENTIFIER: com.dogukannparlak.FinderContextTools$(FCT_SUFFIX).Sync
       CODE_SIGN_ENTITLEMENTS: config/Extension.entitlements
       SKIP_INSTALL: YES
     info:
       path: config/Extension.plist
       properties:
-        CFBundleDisplayName: Finder Context Tools
-        FCTGroup: "$(FCT_TEAM).FinderContextTools"
+        CFBundleDisplayName: Finder Context Tools$(FCT_LABEL)
+        FCTGroup: "$(FCT_TEAM).FinderContextTools$(FCT_SUFFIX)"
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.FinderSync
@@ -67,10 +68,16 @@ targets:
     platform: macOS
     sources: [tests]
     settings:
-      PRODUCT_BUNDLE_IDENTIFIER: com.dogukannparlak.FinderContextTools.Tests
+      PRODUCT_BUNDLE_IDENTIFIER: com.dogukannparlak.FinderContextTools$(FCT_SUFFIX).Tests
     dependencies:
       - target: Shared
 schemes:
+  CoreTests:
+    build:
+      targets:
+        CoreTests: [test]
+    test:
+      targets: [CoreTests]
   FinderContextTools:
     build:
       targets:

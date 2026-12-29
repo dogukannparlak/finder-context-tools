@@ -10,8 +10,7 @@ Commands appear directly in Finder’s main context menu. All item commands appe
 | --- | :---: | :---: | :---: |
 | **Open With ›** | Yes | Yes | — |
 | **Copy Path ›** | Yes | Yes | Yes |
-| **New File… / ›** | Yes | Yes | — |
-| **New Folder Inside…** | Yes | — | — |
+| **New ›** | Yes | Yes | — |
 | **Open Terminal** | Yes | Yes | — |
 | **Go to Parent Folder** | — | Yes | — |
 | **Cut** | Yes | — | Yes |
@@ -29,8 +28,7 @@ Commands appear directly in Finder’s main context menu. All item commands appe
 
 - **Open With ›** — Lists pinned favorite applications (from Settings), auto-detected installed code editors/IDEs (e.g., VS Code, Cursor, Windsurf, Zed, Xcode, JetBrains IDEs), and other applications that can open the selected folder, sorted by name. **Other…** opens the application picker. The chosen application opens the folder.
 - **Copy Path ›** — Submenu with **Full Path**, **Shell-Escaped Path**, and **Name Only**; copies the chosen format to the clipboard as plain text.
-- **New File… / ›** — Creates a file inside the right-clicked folder. Shows as a single **New File…** item when no templates are saved, or as a **New File ›** submenu once templates exist (see [New File templates](#new-file-templates)).
-- **New Folder Inside…** — Opens the [new folder dialog](#new-folder-dialog) targeting the right-clicked folder.
+- **New ›** — Creates an item inside the selected folder.
 - **Open Terminal** — Opens the configured terminal (defaulting to `Terminal.app`, with installed terminals auto-detected in Settings) with the selected folder as its working directory.
 - **Cut** — Queues the selected folder in the app’s internal move buffer without modifying the filesystem yet.
 - **Move Cut Item Here** — Appears only when an item is queued via **Cut**; moves the queued item into the right-clicked folder and clears the move buffer. Does not overwrite on name conflicts.
@@ -43,7 +41,7 @@ Commands appear directly in Finder’s main context menu. All item commands appe
 
 - **Open With ›** — Lists pinned favorite applications, auto-detected editors/IDEs, and applications that can open the open folder. **Other…** opens the application picker.
 - **Copy Path ›** — Submenu with **Full Path**, **Shell-Escaped Path**, and **Name Only** for the open folder.
-- **New File… / ›** — Creates a file in the open folder whose background was right-clicked, using the [file creation dialog](#file-creation-dialog) or a saved template.
+- **New ›** — Creates an item in the open folder.
 - **Open Terminal** — Opens the configured terminal (defaulting to `Terminal.app`) with the open folder as its working directory.
 - **Go to Parent Folder** — Navigates the current Finder window up one directory level, even when Finder’s native Back button is disabled (for example, windows opened via `open .`). Hidden at the filesystem root (`/`).
 - **Move Cut Item Here** — Appears only when an item is queued via **Cut**; moves the queued item into the open folder and clears the move buffer.
@@ -60,23 +58,11 @@ Commands appear directly in Finder’s main context menu. All item commands appe
 
 > File commands can be restricted to specific file extensions using [per-extension visibility rules](#settings-app).
 
-## Dialogs
+## Type first, name last
 
-### File creation dialog
+**New** offers folders, aliases, text, Markdown, Word, Excel, PowerPoint and ZIP. Code, configuration and templates have submenus. Aliases require a target. Custom Extension asks only for the suffix.
 
-The dialog shows the destination folder and focuses the **File Name** field. The **Type** options are Plain Text (.txt), Markdown (.md), No Extension, and Custom. Choosing **Custom** reveals an extension field. Ticking **Save as template** also saves the resulting file name to the template list (ignoring duplicates). **Create** saves the file to the destination folder and selects it in Finder. Return creates the file and Esc cancels. If the name is already taken, the dialog stays open and shows a warning below the name field.
-
-### New File templates
-
-When at least one template is saved, **New File…** becomes a **New File ›** submenu:
-
-1. **New File…** at the top to open the file creation dialog.
-2. Saved templates (e.g., `notes.md`, `.env`, `README.md`, `todo.txt`) — clicking a template creates an empty file in one click and selects it in Finder. If the name is already taken, Finder-style numbering is used (`notes 2.md`, or `.env 2` for extensionless/dot files).
-3. **Manage Templates…** at the bottom to open the template management section in Settings.
-
-### New folder dialog
-
-The dialog shows the destination folder and focuses the folder name field. **Create** adds the subfolder and closes the dialog. Finder stays at the current location. Return creates the folder and Esc cancels. If the name is already taken, the dialog stays open and shows a warning below the name field. For example, right-clicking `Design` and entering `Drafts` creates `Design/Drafts`.
+Finder selects the created item and starts editing when permissions and focus allow. Return confirms the name and Escape keeps the default. Conflicts use automatic numbering. Templates can include initial text. Usage frequency never changes the ordering.
 
 ## Settings app
 
@@ -86,7 +72,7 @@ Configuration lives in a standard macOS app window (no menu bar icon, since the 
 - **Per-extension visibility rules:** Optionally restrict selected file commands to specific file extensions (or hide them for given extensions).
 - **Default terminal:** Auto-detects installed terminals (Ghostty, iTerm2, Warp, WezTerm, kitty, Alacritty, `Terminal.app`) and lets the user choose the default for **Open Terminal** (defaults to `Terminal.app`).
 - **Pinned apps for Open With:** Auto-detects installed editors/IDEs (VS Code, Cursor, Windsurf, Zed, Xcode, JetBrains IDEs, etc.) and manages pinned favorites shown in **Open With ›**.
-- **File templates:** Add, remove, and reorder templates shown under **New File ›**.
+- **New** manages ordering, pins, visibility, custom file types and templates.
 - **Favorite destinations:** Add, remove, and reorder destination folders for **Move to Favorite ›**.
 
 ## Open questions

@@ -17,7 +17,10 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
             do { try Store.save(prefs) } catch { present(error) }
         }
     }
-    @Published var section = 0
+    @Published var section = Build.preview ? 3 : 0
+    @Published var menuGroup = NewGroup.main
+    @Published var editor: CustomEntry?
+    var renameTask: Task<Void, Never>?
     private var window: NSWindow?
     private var receivedAction = false
     private var pending = [Request]()
@@ -45,7 +48,7 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         if !receivedAction { settings() }
-        Updates.start()
+        if !Build.preview { Updates.start() }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -56,7 +59,7 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
     @objc func settings() {
         if window == nil {
             let panel = NSWindow(contentViewController: NSHostingController(rootView: PreferencesView(model: self)))
-            panel.title = "Finder Context Tools"
+            panel.title = Build.preview ? "Finder Context Tools · Preview" : "Finder Context Tools"
             panel.isReleasedWhenClosed = false
             panel.center()
             window = panel
@@ -72,7 +75,7 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
-        for url in urls where url.scheme == "fct-action" && url.host == "run" {
+        for url in urls where url.scheme == Build.scheme && url.host == "run" {
             guard let token = UUID(uuidString: url.lastPathComponent),
                   let request = try? Store.consume(token) else {
                 log.error("Unrecognized or expired action")

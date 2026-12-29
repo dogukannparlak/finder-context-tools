@@ -4,6 +4,8 @@
 
 ## [Yayımlanmamış]
 
+- **Yeni** menüsüyle önce tür seçimi, sonra Finder’da adlandırma. Klasör, kısayol, Office, ZIP, kod ve yapılandırma dosyaları, sıralama, sabitleme ve içerikli şablonlar. Ayrı önizleme eklendi.
+
 ## [0.1.1] - 2026-12-29
 
 ### Eklenenler
