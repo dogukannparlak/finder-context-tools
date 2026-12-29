@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-29
+
+### Added
+
+- Daily automatic update checks with a switch in General.
+- Confirmed download, SHA-256 and signature validation, in-place installation and restart.
+- A folder and pointer app icon.
+
+## [0.1.0] - 2026-12-29
+
 ### Added
 
 - Swift 6 app, 11 Finder commands, bilingual Settings, Swift Testing, macOS CI and SHA-256 verified DMG updates.

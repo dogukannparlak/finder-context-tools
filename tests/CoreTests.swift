@@ -102,3 +102,29 @@ func invalidNames(_ value: String) { #expect(!Files.valid(value)) }
         #expect(values?["NSAppleEventsUsageDescription"]?.isEmpty == false)
     }
 }
+
+@Test func updateSchedule() {
+    let now = Date.now
+    #expect(Release.due(last: nil))
+    #expect(!Release.due(last: now.addingTimeInterval(-86_399), now: now))
+    #expect(Release.due(last: now.addingTimeInterval(-86_400), now: now))
+    #expect(Release.due(last: now.addingTimeInterval(60), now: now))
+}
+
+@Test(arguments: ["0.1.1-beta", "+2.0.0", "01.0.0", "1.0", "1.0.0/other", "0.1.0", "0.0.9"])
+func rejectInvalidOrOldVersions(_ version: String) {
+    #expect(!Release.newer(version, than: "0.1.0"))
+}
+
+@Test func installerRollback() throws {
+    try temporaryFolder { folder in
+        let installed = try Files.create(in: folder, name: "installed")
+        let candidate = try Files.create(in: folder, name: "candidate")
+        try Data("previous".utf8).write(to: installed)
+        try Data("current".utf8).write(to: candidate)
+        try Installer.swap(installed, candidate)
+        #expect(try String(contentsOf: installed, encoding: .utf8) == "current")
+        try Installer.swap(installed, candidate)
+        #expect(try String(contentsOf: installed, encoding: .utf8) == "previous")
+    }
+}

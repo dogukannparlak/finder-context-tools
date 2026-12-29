@@ -8,6 +8,7 @@ struct PreferencesView: View {
     @State private var enabled = FIFinderSyncController.isExtensionEnabled
     @State private var login = SMAppService.mainApp.status == .enabled
     @State private var name = ""
+    @AppStorage("automaticUpdates") private var automatic = true
     @State private var checking = false
 
     var body: some View {
@@ -75,6 +76,10 @@ struct PreferencesView: View {
                 }
             }
             Section {
+                Toggle(label("Check for updates daily", "Güncellemeleri her gün denetle"), isOn: $automatic)
+                    .onChange(of: automatic) { _, enabled in
+                        if enabled { Updates.start() } else { Updates.stop() }
+                    }
                 LabeledContent("Finder Context Tools " + Updates.version) {
                     Button(label("Check for Updates…", "Güncellemeleri Denetle…")) {
                         checking = true

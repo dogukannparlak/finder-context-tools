@@ -8,7 +8,7 @@ settings:
   SWIFT_STRICT_CONCURRENCY: complete
   OTHER_SWIFT_FLAGS: "$(inherited) -package-name ContextTools"
   MARKETING_VERSION: "${FCT_VERSION}"
-  CURRENT_PROJECT_VERSION: 1
+  CURRENT_PROJECT_VERSION: 2
   FCT_TEAM: "${FCT_TEAM}"
   CODE_SIGN_STYLE: Manual
   CODE_SIGN_IDENTITY: "-"
@@ -34,6 +34,7 @@ targets:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleDisplayName: Finder Context Tools
         FCTGroup: "$(FCT_TEAM).FinderContextTools"
+        CFBundleIconFile: AppIcon
         NSAppleEventsUsageDescription: Navigate Finder windows and toggle hidden files.
         CFBundleURLTypes:
           - CFBundleURLSchemes: [fct-action]

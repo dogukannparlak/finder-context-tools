@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Finder Context Tools</title>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="#112B51"/>
+  <path fill="#52BEFA" d="M212 351q0-72 72-72h118q32 0 52 23l43 47h243q72 0 72 72v227q0 72-72 72H284q-72 0-72-72Z"/>
+  <path fill="#C2F0FF" d="M212 464q0-57 57-57h486q57 0 57 57v184q0 72-72 72H284q-72 0-72-72Z"/>
+  <path fill="#112B51" d="M316 485h150a22 22 0 0 1 0 44H316a22 22 0 0 1 0-44Zm0 91h86a22 22 0 0 1 0 44h-86a22 22 0 0 1 0-44Z"/>
+  <path fill="#FFB642" stroke="#112B51" stroke-width="36" stroke-linejoin="round" d="m538 479 272 147-115 33 79 113-75 50-75-114-73 94Z"/>
+</svg>

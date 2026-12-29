@@ -2,9 +2,15 @@ import Foundation
 import CryptoKit
 
 package enum Release {
+    package static func due(last: Date?, now: Date = .now) -> Bool {
+        guard let last else { return true }
+        let elapsed = now.timeIntervalSince(last)
+        return elapsed < 0 || elapsed >= 86_400
+    }
+
     package static func newer(_ candidate: String, than current: String) -> Bool {
         let parts = candidate.components(separatedBy: ".")
-        return parts.count == 3 && parts.allSatisfy { UInt($0) != nil } &&
+        return parts.count == 3 && parts.allSatisfy { UInt($0).map { String($0) } == $0 } &&
             candidate.compare(current, options: .numeric) == .orderedDescending
     }
 

@@ -2,6 +2,8 @@
 
 # Finder Context Tools
 
+<img width="96" alt="Finder Context Tools" src="../docs/logo.svg">
+
 Finder sağ tık menüsüne 11 dosya ve klasör komutu ekleyen macOS uygulaması.
 
 Uygulama yol kopyalama (tam yol, kaçışlı yol veya yalnızca ad), dosya (kayıtlı şablonlar dahil) ve alt klasör oluşturma, klasörleri otomatik algılanan editörlerle veya sabit uygulamalarla açma, yapılandırılan terminali açma, üst klasöre gitme, Kes & Taşı, öğeleri sık kullanılan klasörlere taşıma, gizli dosyaları açıp kapatma, isteğe bağlı kalıcı silme ve tercihleri (uzantı kuralları dahil) standart bir macOS ayarlar penceresinde yönetme işlemlerini kapsıyor. Davranışlar ve açık tasarım kararları [future.tr.md](future.tr.md), faz faz uygulama sırası ise [roadmap.tr.md](roadmap.tr.md) dosyasında.
@@ -21,4 +23,10 @@ macOS 15+, Swift 6 destekleyen Xcode, XcodeGen ve SwiftLint gerekir. İlk kurulu
 - Finder Sync kökleri `/` ve `/Volumes`. Belgeler altında menü yerleşimi ve komut aktarımı doğrulandı. Harici birimlerde kapsam henüz sınanmadı.
 - Üst klasör için Finder Otomasyon izni, gizli dosya kısayolu için ayrıca System Events ve Erişilebilirlik gerekebilir. Terminal uygulamalarının klasör açma desteği farklılık gösterebilir.
 - Taşıma aynı disk birimiyle sınırlıdır. Çakışmada kaynak korunur. Kalıcı silme varsayılan olarak kapalıdır.
-- `scripts/release.sh` yerel DMG ve SHA256SUMS üretir. GitHub sürüm etiketi `v<VERSION>` olmalıdır. Güncelleyici onayla indirir, özeti doğrular ve DMG’yi açar. Son kopyalama elle yapılır. Paket noter onaylı değildir.
+- `scripts/release.sh` yerel DMG ve SHA256SUMS üretir. GitHub sürüm etiketi `v<VERSION>` olmalıdır. Paket noter onaylı değildir.
+
+## Güncellemeler
+
+0.1.0’dan geçerken [0.1.1 DMG’sini](https://github.com/dogukannparlak/finder-context-tools/releases/tag/v0.1.1) açıp uygulamayı kapatın ve Uygulamalar’daki kopyayı değiştirin.
+
+0.1.1 itibarıyla uygulama açılışta ve açık kaldığı sürece günde bir GitHub’daki son kararlı sürümü denetler. **Genel → Güncellemeleri her gün denetle** ile kapatılabilir. Elle denetleme her zaman kullanılabilir. **Güncelle ve Yeniden Başlat** seçilirse uygulama paketi indirir, SHA-256 değerini, kimliği, imzayı ve sürümü doğrular. Yeni kopya başlatılamazsa önceki kopyaya döner. Kurulum klasörü yazılabilir olmalıdır. Ad-hoc imzalı veya imza kimliği değişen derlemelerde elle kurulum gerekebilir.

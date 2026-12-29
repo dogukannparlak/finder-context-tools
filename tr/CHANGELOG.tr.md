@@ -4,6 +4,16 @@
 
 ## [Yayımlanmamış]
 
+## [0.1.1] - 2026-12-29
+
+### Eklenenler
+
+- Günlük otomatik sürüm denetimi ve Genel sekmesinde kapatma seçeneği.
+- Onayla indirme, SHA-256 ve imza doğrulaması, yerinde güncelleme ve yeniden başlatma.
+- Klasör ve imleç simgesi.
+
+## [0.1.0] - 2026-12-29
+
 ### Eklenenler
 
 - Swift 6 uygulaması, 11 Finder komutu, iki dilli Ayarlar, Swift Testing, macOS CI ve SHA-256 doğrulamalı DMG güncelleme akışı.

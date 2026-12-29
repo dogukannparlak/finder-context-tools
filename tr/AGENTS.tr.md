@@ -13,6 +13,7 @@ Finder sağ tık menüsü işlemleri için bir macOS aracı (`FinderSync` uzant�
 
 ## Ortam ve komutlar
 
+- Simge kaynağı `docs/logo.svg`. Değişirse `brew install librsvg` ve `scripts/icon.sh` ile `src/App/AppIcon.icns` üret.
 - macOS 15+, Swift 6, XcodeGen. Kaynaklar `src/App`, `src/Extension`, `src/Shared` ve `tests` altında.
 - `scripts/build.sh build`, `scripts/build.sh test`, `swiftlint lint --strict`. İlk kurulum ve açılış için `scripts/build.sh run`.
 - macos-uygulamasi ve write-swift tercihlerini uygula. Üretilen Xcode projesi ve plist dosyaları yerine `project.yml` düzenlenir. Sürüm kaynağı `VERSION`.
