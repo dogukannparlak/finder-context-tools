@@ -8,15 +8,17 @@ Finder sağ tık menüsüne dosya ve klasör komutları ekleyen macOS uygulamas�
 
 Uygulama yol kopyalama (tam yol, kaçışlı yol veya yalnızca ad), dosya (kayıtlı şablonlar dahil) ve alt klasör oluşturma, klasörleri otomatik algılanan editörlerle veya sabit uygulamalarla açma, yapılandırılan terminali açma, üst klasöre gitme, Kes & Taşı, öğeleri sık kullanılan klasörlere taşıma, gizli dosyaları açıp kapatma, isteğe bağlı kalıcı silme ve tercihleri (uzantı kuralları dahil) standart bir macOS ayarlar penceresinde yönetme işlemlerini kapsıyor. Davranışlar ve açık tasarım kararları [future.tr.md](future.tr.md), faz faz uygulama sırası ise [roadmap.tr.md](roadmap.tr.md) dosyasında.
 
-## Yeni menüsü önizlemesi
+## Yeni menüsü
 
 **Genel → Dil** bölümünden Sistem, Türkçe veya English seçin. Sistem seçeneği macOS’in birincil dili Türkçeyse Türkçe, diğer durumlarda İngilizce kullanır. Seçim ayarlara hemen, Finder’a bir sonraki sağ tıklamada yansır. Mevcut dosya ve şablon adları korunur.
 
-1. `scripts/build.sh preview` ile ayrı uygulamayı açın. **Genel → Uzantıları Yönet** bölümünde Finder Context Tools Preview’ı etkinleştirin.
+1. **Genel → Uzantıları Yönet** bölümünde Finder Context Tools uzantısını etkinleştirin.
 2. Finder’da klasöre veya boş alana sağ tıklayıp **➕ Yeni → Kod Dosyası → Python** seçin. Alternatif olarak **Yeni → Klasörde Dene** ile hedef seçin.
-3. Adı en son verin. Finder’da otomatik adlandırma için önizlemeye Erişilebilirlik ve Finder Otomasyon izni gerekir. Alan açılmazsa seçili öğede Return’e basın. Esc varsayılan adı korur. Noktayla başlayan öğeler Finder’da gizli olabilir.
+3. Adı en son verin. Finder’da otomatik adlandırma için uygulamaya Erişilebilirlik ve Finder Otomasyon izni gerekir. Alan açılmazsa seçili öğede Return’e basın. Esc varsayılan adı korur. Noktayla başlayan öğeler Finder’da gizli olabilir.
 
-**Yeni** sekmesinde satırları sürükleyin, gösterin veya gizleyin. Raptiye bir türü ana menüye alır. **Ekle** özel uzantılar, simgeler ve içerikli metin şablonları sunar. Önizleme kendi ayarlarını kullanır. Tek menü görmek için deneme sırasında kurulu sürümün uzantısını kapatın. Geri dönmek için önizleme uzantısını kapatıp kurulu sürümün uzantısını açın.
+**Yeni** sekmesinde satırları sürükleyin, gösterin veya gizleyin. Raptiye bir türü ana menüye alır. **Ekle** özel uzantılar, simgeler ve içerikli metin şablonları sunar.
+
+Geliştiriciler için `scripts/build.sh preview` ayrı ayarlarla bir önizleme açar. Tek menü görmek için deneme sırasında kurulu sürümün uzantısını kapatın. Geri dönmek için önizleme uzantısını kapatıp kurulu sürümün uzantısını açın.
 
 **➕ Yeni → Özel Dosya…** ile adı girin, .txt, .md, uzantısız veya özel uzantı seçin. Adı şablon olarak kaydedebilirsiniz. Aynı ad varsa pencere yeni bir ad ister.
 
@@ -39,6 +41,6 @@ macOS 15+, Swift 6 destekleyen Xcode, XcodeGen ve SwiftLint gerekir. İlk kurulu
 
 ## Güncellemeler
 
-0.1.0’dan geçerken [0.1.1 DMG’sini](https://github.com/dogukannparlak/finder-context-tools/releases/tag/v0.1.1) açıp uygulamayı kapatın ve Uygulamalar’daki kopyayı değiştirin.
+0.1.0’dan geçerken [0.1.2 DMG’sini](https://github.com/dogukannparlak/finder-context-tools/releases/tag/v0.1.2) açıp uygulamayı kapatın ve Uygulamalar’daki kopyayı değiştirin.
 
 0.1.1 itibarıyla uygulama açılışta ve açık kaldığı sürece günde bir GitHub’daki son kararlı sürümü denetler. **Genel → Güncellemeleri her gün denetle** ile kapatılabilir. Elle denetleme her zaman kullanılabilir. **Güncelle ve Yeniden Başlat** seçilirse uygulama paketi indirir, SHA-256 değerini, kimliği, imzayı ve sürümü doğrular. Yeni kopya başlatılamazsa önceki kopyaya döner. Kurulum klasörü yazılabilir olmalıdır. Ad-hoc imzalı veya imza kimliği değişen derlemelerde elle kurulum gerekebilir.

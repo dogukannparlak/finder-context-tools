@@ -8,7 +8,7 @@ settings:
   SWIFT_STRICT_CONCURRENCY: complete
   OTHER_SWIFT_FLAGS: "$(inherited) -package-name ContextTools"
   MARKETING_VERSION: "${FCT_VERSION}"
-  CURRENT_PROJECT_VERSION: 2
+  CURRENT_PROJECT_VERSION: 3
   FCT_SCHEME: fct-action
   FCT_TEAM: "${FCT_TEAM}"
   CODE_SIGN_STYLE: Manual

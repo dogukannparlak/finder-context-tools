@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-29
+
 - **General → Language** offers System, Turkish and English for both the app and its Finder commands.
 
 - **➕ New** replaces **New File**. The original dialog is available under **Custom File…** in the submenu.

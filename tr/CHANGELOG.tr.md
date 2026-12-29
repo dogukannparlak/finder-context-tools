@@ -4,6 +4,8 @@
 
 ## [Yayımlanmamış]
 
+## [0.1.2] - 2026-12-29
+
 - **Genel → Dil** seçimi uygulama ve Finder komutları için Sistem, Türkçe ve English seçeneklerini sunar.
 
 - **➕ Yeni**, **Yeni Dosya** komutunun yerini aldı. Eski pencere **Özel Dosya…** olarak bu alt menüye taşındı.
