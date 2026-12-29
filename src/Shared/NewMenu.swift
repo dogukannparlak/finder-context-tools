@@ -73,9 +73,13 @@ package struct NewEntry: Identifiable, Sendable {
              symbol: custom.symbol, text: custom.text)
     }
 
-    package static func oneOff(_ ext: String) throws -> Self {
+    package static func named(_ base: String, extension raw: String?) throws -> Self {
+        guard Files.valid(base) else { throw CocoaError(.fileWriteInvalidFileName) }
+        guard let raw else { return template(base) }
+        let ext = raw.hasPrefix(".") ? String(raw.dropFirst()) : raw
         guard validExtension(ext) else { throw CocoaError(.fileWriteInvalidFileName) }
-        return file(ext, label("File", "Dosya"))
+        let suffix = "." + ext
+        return template(base.lowercased().hasSuffix(suffix.lowercased()) ? base : base + suffix)
     }
 
     package static func validExtension(_ ext: String) -> Bool {

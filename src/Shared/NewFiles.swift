@@ -18,7 +18,8 @@ extension NewEntry {
 }
 
 extension Files {
-    package static func publish(in folder: URL, name: String, writer: (URL) throws -> Void) throws -> URL {
+    package static func publish(in folder: URL, name: String, numbered: Bool = true,
+                                writer: (URL) throws -> Void) throws -> URL {
         guard valid(name) else { throw CocoaError(.fileWriteInvalidFileName) }
         let manager = FileManager.default
         let staging = folder.appendingPathComponent(".fct-" + UUID().uuidString, isDirectory: true)
@@ -34,12 +35,14 @@ extension Files {
             let destination = folder.appendingPathComponent(index == 1 ? name : next)
             if renamex_np(source.path, destination.path, UInt32(RENAME_EXCL)) == 0 { return destination }
             if errno != EEXIST { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+            if !numbered { throw CocoaError(.fileWriteFileExists) }
         }
         throw CocoaError(.fileWriteFileExists)
     }
 
-    package static func make(_ entry: NewEntry, in folder: URL, resources: URL) throws -> URL {
-        try publish(in: folder, name: entry.filename) { url in
+    package static func make(_ entry: NewEntry, in folder: URL, resources: URL,
+                             numbered: Bool = true) throws -> URL {
+        try publish(in: folder, name: entry.filename, numbered: numbered) { url in
             if entry.id == "folder" {
                 try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false)
             } else {

@@ -11,10 +11,12 @@ The app supports copying paths (full, shell-escaped, or name only), creating fil
 ## New menu preview
 
 1. Run `scripts/build.sh preview` and enable Finder Context Tools Preview in **General → Manage Extensions**.
-2. Right-click a folder or its background and select **New (Preview) → Code File → Python**. Alternatively use **New → Try in Folder** in the preview.
+2. Right-click a folder or its background and select **➕ New → Code File → Python**. Alternatively use **New → Try in Folder** in the preview.
 3. Name the file last. Automatic naming needs Accessibility and Finder Automation permissions for the preview. Press Return on the selected item if editing does not start. Escape keeps the default name. Finder may hide names starting with a dot.
 
-In **New**, drag rows to reorder, toggle visibility and pin types to the top level. **Add** supports custom extensions, icons and text templates. The preview has independent settings. Both menus appear if the installed extension is also active.
+In **New**, drag rows to reorder, toggle visibility and pin types to the top level. **Add** supports custom extensions, icons and text templates. The preview has independent settings. For a single menu, disable the installed extension during testing. To switch back, disable Preview and re-enable the installed extension.
+
+Choose **➕ New → Custom File…** to enter a name and pick .txt, .md, no extension or a custom extension. You can save the name as a template. If the name is taken, the dialog asks for another.
 
 ## Setup and verification
 

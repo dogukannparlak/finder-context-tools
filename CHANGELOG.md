@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- **➕ New** replaces **New File**. The original dialog is available under **Custom File…** in the submenu.
+
 - **New** menu with type-first creation and naming in Finder. Includes folders, aliases, Office documents, ZIP, code and configuration files, reordering, pins, text templates and an isolated preview.
 
 ## [0.1.1] - 2026-12-29

@@ -60,7 +60,7 @@ Komutlar doğrudan Finder’ın ana sağ tık menüsünde görünür. Öğe komu
 
 ## Önce tür, sonra ad
 
-**Yeni** klasör, kısayol, metin, Markdown, Word, Excel, PowerPoint ve ZIP sunar. Kod, yapılandırma ve şablonlar alt menülerde yer alır. Kısayol için hedef seçilir. Özel uzantıda yalnız uzantı sorulur.
+**Yeni** klasör, kısayol, metin, Markdown, Word, Excel, PowerPoint ve ZIP sunar. Kod, yapılandırma ve şablonlar alt menülerde yer alır. Kısayol için hedef seçilir. Özel Dosya… penceresinde ad ve uzantı seçilir, isteğe bağlı olarak şablon kaydedilir.
 
 Dosya oluşturulduktan sonra Finder öğeyi seçer. İzinler ve odak uygunsa ad alanı açılır. Return adı onaylar, Esc varsayılan adı bırakır. Çakışmada otomatik numara eklenir. Şablonlar özel başlangıç metni içerebilir. Uygulama kullanım sıklığına göre sıralamayı değiştirmez.
 

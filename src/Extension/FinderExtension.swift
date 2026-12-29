@@ -34,7 +34,7 @@ final class FinderExtension: FIFinderSync {
         requests.removeAll(keepingCapacity: true)
         let menu = NSMenu()
         for command in Command.allCases where prefs.visible(command, at: url, in: context) {
-            if !Build.preview || command == .newFile { populate(menu, command, url, prefs) }
+            populate(menu, command, url, prefs)
         }
         return menu.items.isEmpty ? nil : menu
     }
@@ -61,9 +61,8 @@ final class FinderExtension: FIFinderSync {
             sub.addItem(.separator())
             add(label("Other…", "Diğer…"), to: sub)
         case .newFile:
-            let title = command.title + (Build.preview ? label(" (Preview)", " (Önizleme)") : "")
+            let title = "➕ " + command.title
             let parent = menu.addItem(withTitle: title, action: nil, keyEquivalent: "")
-            parent.image = NSImage(systemSymbolName: "plus.circle", accessibilityDescription: nil)
             parent.submenu = sub
             NewMenu.fill(sub, preferences: prefs) { title, key, target in
                 add(title, key, to: target)

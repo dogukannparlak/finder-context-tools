@@ -25,7 +25,7 @@ import Testing
 
 @Test(arguments: ["", "..", "./x", "/tmp/test", "x y", "md.", "a..b", "a:b", "x\n"])
 func invalidExtension(_ value: String) {
-    #expect(throws: (any Error).self) { try NewEntry.oneOff(value) }
+    #expect(throws: (any Error).self) { try NewEntry.named("test", extension: value) }
 }
 
 @Test func createMenuFiles() throws {
@@ -75,4 +75,27 @@ func invalidExtension(_ value: String) {
     let entries = prefs.rows(in: .templates).filter { $0.filename == "README.md" }
     #expect(entries.count == 1)
     #expect(entries.first?.text == "# Readme")
+}
+
+@Test func customFilenames() throws {
+    #expect(try NewEntry.named("notes", extension: "txt").filename == "notes.txt")
+    #expect(try NewEntry.named("Notes.MD", extension: "md").filename == "Notes.MD")
+    #expect(try NewEntry.named("Dockerfile", extension: nil).filename == "Dockerfile")
+    #expect(try NewEntry.named("app", extension: ".test.js").filename == "app.test.js")
+    #expect(throws: (any Error).self) { try NewEntry.named("../escape", extension: "txt") }
+}
+
+@Test func customConflictPreservesContents() throws {
+    let manager = FileManager.default
+    let folder = manager.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try manager.createDirectory(at: folder, withIntermediateDirectories: false)
+    defer { try? manager.removeItem(at: folder) }
+    let entry = try NewEntry.named("notes", extension: "md")
+    let file = try Files.make(entry, in: folder, resources: folder, numbered: false)
+    try Data("original".utf8).write(to: file)
+    #expect(throws: CocoaError(.fileWriteFileExists)) {
+        try Files.make(entry, in: folder, resources: folder, numbered: false)
+    }
+    #expect(try Data(contentsOf: file) == Data("original".utf8))
+    #expect(try manager.contentsOfDirectory(atPath: folder.path) == ["notes.md"])
 }

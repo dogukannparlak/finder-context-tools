@@ -60,7 +60,7 @@ Commands appear directly in Finder’s main context menu. All item commands appe
 
 ## Type first, name last
 
-**New** offers folders, aliases, text, Markdown, Word, Excel, PowerPoint and ZIP. Code, configuration and templates have submenus. Aliases require a target. Custom Extension asks only for the suffix.
+**New** offers folders, aliases, text, Markdown, Word, Excel, PowerPoint and ZIP. Code, configuration and templates have submenus. Aliases require a target. Custom File… accepts a name and extension and can save the name as a template.
 
 Finder selects the created item and starts editing when permissions and focus allow. Return confirms the name and Escape keeps the default. Conflicts use automatic numbering. Templates can include initial text. Usage frequency never changes the ordering.
 

@@ -10,7 +10,7 @@ extension Controller {
             settings()
             if key == "/add" { beginEntry(template: true) }
         case "/custom":
-            if let entry = customType() { try createEntry(entry, in: folder) }
+            createCustomFile(in: folder)
         default:
             guard let entry = prefs.entries.first(where: { $0.id == key }),
                   !prefs.layout.hidden.contains(key) else { return }
@@ -43,25 +43,6 @@ extension Controller {
             url = try Files.make(entry, in: folder, resources: resources)
         }
         revealForNaming(url)
-    }
-
-    private func customType() -> NewEntry? {
-        let alert = NSAlert()
-        alert.messageText = label("Custom Extension", "Özel Uzantı")
-        let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 240, height: 24))
-        field.placeholderString = "rs, tsx, …"
-        alert.accessoryView = field
-        alert.window.initialFirstResponder = field
-        alert.addButton(withTitle: label("Create", "Oluştur"))
-        alert.addButton(withTitle: label("Cancel", "Vazgeç")).keyEquivalent = "\u{1b}"
-        NSApp.activate()
-        while alert.runModal() == .alertFirstButtonReturn {
-            let value = field.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
-            let ext = value.hasPrefix(".") ? String(value.dropFirst()) : value
-            if let entry = try? NewEntry.oneOff(ext) { return entry }
-            alert.informativeText = label("Enter one extension.", "Tek bir uzantı girin.")
-        }
-        return nil
     }
 
     private func revealForNaming(_ url: URL) {

@@ -12,6 +12,8 @@ extension NewEntry {
 }
 
 package enum NewMenu {
+    package static var customTitle: String { label("Custom File…", "Özel Dosya…") }
+
     package static func fill(_ menu: NSMenu, preferences: Preferences,
                              add: (String, String, NSMenu) -> Void) {
         func insert(_ entry: NewEntry, into target: NSMenu) {
@@ -39,7 +41,8 @@ package enum NewMenu {
                 add(label("Manage Templates…", "Şablonları Yönet…"), "/templates", submenu)
             }
         }
-        add(label("Custom Extension…", "Özel Uzantı…"), "/custom", menu)
+        add(customTitle, "/custom", menu)
+        menu.items.last?.image = NSImage(systemSymbolName: "doc.badge.gearshape", accessibilityDescription: nil)
         menu.addItem(.separator())
         add(label("Edit Menu…", "Menüyü Düzenle…"), "/settings", menu)
         menu.items.last?.image = NSImage(systemSymbolName: "gearshape", accessibilityDescription: nil)

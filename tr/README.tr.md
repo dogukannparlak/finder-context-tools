@@ -11,10 +11,12 @@ Uygulama yol kopyalama (tam yol, kaçışlı yol veya yalnızca ad), dosya (kay�
 ## Yeni menüsü önizlemesi
 
 1. `scripts/build.sh preview` ile ayrı uygulamayı açın. **Genel → Uzantıları Yönet** bölümünde Finder Context Tools Preview’ı etkinleştirin.
-2. Finder’da klasöre veya boş alana sağ tıklayıp **Yeni (Önizleme) → Kod Dosyası → Python** seçin. Alternatif olarak **Yeni → Klasörde Dene** ile hedef seçin.
+2. Finder’da klasöre veya boş alana sağ tıklayıp **➕ Yeni → Kod Dosyası → Python** seçin. Alternatif olarak **Yeni → Klasörde Dene** ile hedef seçin.
 3. Adı en son verin. Finder’da otomatik adlandırma için önizlemeye Erişilebilirlik ve Finder Otomasyon izni gerekir. Alan açılmazsa seçili öğede Return’e basın. Esc varsayılan adı korur. Noktayla başlayan öğeler Finder’da gizli olabilir.
 
-**Yeni** sekmesinde satırları sürükleyin, gösterin veya gizleyin. Raptiye bir türü ana menüye alır. **Ekle** özel uzantılar, simgeler ve içerikli metin şablonları sunar. Önizleme kendi ayarlarını kullanır. Kurulu sürüm ayrıca etkinse iki menü birlikte görünür.
+**Yeni** sekmesinde satırları sürükleyin, gösterin veya gizleyin. Raptiye bir türü ana menüye alır. **Ekle** özel uzantılar, simgeler ve içerikli metin şablonları sunar. Önizleme kendi ayarlarını kullanır. Tek menü görmek için deneme sırasında kurulu sürümün uzantısını kapatın. Geri dönmek için önizleme uzantısını kapatıp kurulu sürümün uzantısını açın.
+
+**➕ Yeni → Özel Dosya…** ile adı girin, .txt, .md, uzantısız veya özel uzantı seçin. Adı şablon olarak kaydedebilirsiniz. Aynı ad varsa pencere yeni bir ad ister.
 
 ## Kurulum ve doğrulama
 
