@@ -1,0 +1,91 @@
+import AppKit
+import SwiftUI
+import Shared
+import OSLog
+
+@main
+@MainActor
+final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
+    static func main() {
+        let delegate = Controller()
+        NSApplication.shared.delegate = delegate
+        withExtendedLifetime(delegate) { NSApplication.shared.run() }
+    }
+
+    @Published var prefs = Preferences() {
+        didSet {
+            do { try Store.save(prefs) } catch { present(error) }
+        }
+    }
+    @Published var section = 0
+    private var window: NSWindow?
+    private var receivedAction = false
+    private var pending = [Request]()
+    private var processing = false
+
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        do { prefs = try Store.read() } catch { present(error) }
+        let main = NSMenu()
+        let menu = NSMenu()
+        main.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = menu
+        menu.addItem(withTitle: label("Settings…", "Ayarlar…"), action: #selector(settings), keyEquivalent: ",")
+            .target = self
+        menu.addItem(withTitle: label("Quit", "Çık"), action: #selector(NSApplication.terminate(_:)),
+                     keyEquivalent: "q")
+        let edit = NSMenu(title: label("Edit", "Düzen"))
+        main.addItem(withTitle: edit.title, action: nil, keyEquivalent: "").submenu = edit
+        for (title, selector, key) in [(label("Cut", "Kes"), "cut:", "x"), (label("Copy", "Kopyala"), "copy:", "c"),
+                                        (label("Paste", "Yapıştır"), "paste:", "v"),
+                                        (label("Select All", "Tümünü Seç"), "selectAll:", "a")] {
+            edit.addItem(withTitle: title,
+                         action: NSSelectorFromString(selector), keyEquivalent: key)
+        }
+        NSApp.mainMenu = main
+    }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        if !receivedAction { settings() }
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        settings()
+        return true
+    }
+
+    @objc func settings() {
+        if window == nil {
+            let panel = NSWindow(contentViewController: NSHostingController(rootView: PreferencesView(model: self)))
+            panel.title = "Finder Context Tools"
+            panel.isReleasedWhenClosed = false
+            panel.center()
+            window = panel
+        }
+        window?.makeKeyAndOrderFront(nil)
+        NSApp.activate()
+    }
+
+    func present(_ error: Error) {
+        log.error("\(error.localizedDescription, privacy: .private)")
+        NSApp.activate()
+        NSAlert(error: error).runModal()
+    }
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        for url in urls where url.scheme == "fct-action" && url.host == "run" {
+            guard let token = UUID(uuidString: url.lastPathComponent),
+                  let request = try? Store.consume(token) else {
+                log.error("Unrecognized or expired action")
+                continue
+            }
+            log.notice("Received \(request.command.rawValue, privacy: .public)")
+            receivedAction = true
+            pending.append(request)
+        }
+        guard !processing else { return }
+        processing = true
+        defer { processing = false }
+        while !pending.isEmpty {
+            do { try execute(pending.removeFirst()) } catch { present(error) }
+        }
+    }
+}

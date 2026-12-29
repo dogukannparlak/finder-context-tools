@@ -1,0 +1,104 @@
+import Testing
+import Foundation
+import Shared
+
+private func temporaryFolder(_ body: (URL) throws -> Void) throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    try body(folder)
+}
+
+@Test func selectionAndVisibility() throws {
+    let root = URL(fileURLWithPath: "/")
+    #expect(Context.item([]) == nil)
+    #expect(Context.item([root, root]) == nil)
+    #expect(Context.item([root]) == .folder)
+    var prefs = Preferences()
+    #expect(!prefs.visible(.parent, at: root, in: .background))
+    #expect(!prefs.visible(.delete, at: root, in: .file))
+    #expect(!prefs.visible(.paste, at: root, in: .folder))
+    try temporaryFolder { url in
+        prefs.queued = try Item(url)
+        #expect(prefs.visible(.paste, at: url, in: .background))
+        #expect(prefs.visible(.paste, at: url, in: .folder))
+        #expect(prefs.visible(.parent, at: url, in: .background))
+        #expect(!prefs.visible(.newFolder, at: url, in: .background))
+        #expect(!prefs.visible(.hidden, at: url, in: .folder))
+        #expect(!prefs.visible(.terminal, at: url, in: .file))
+        let data = try JSONEncoder().encode(prefs)
+        #expect(try JSONDecoder().decode(Preferences.self, from: data).queued == prefs.queued)
+    }
+}
+
+@Test func fileRules() {
+    let url = URL(fileURLWithPath: "/tmp/A.MD")
+    var prefs = Preferences()
+    prefs.rules[.cut, default: Rule()].extensions = "txt, .md"
+    #expect(prefs.visible(.cut, at: url, in: .file))
+    prefs.rules[.cut]?.exclude = true
+    #expect(!prefs.visible(.cut, at: url, in: .file))
+    #expect(prefs.visible(.cut, at: url, in: .folder))
+}
+
+@Test(arguments: ["", "  ", ".", "..", "../x", "a/b", "bad:name", "\0"])
+func invalidNames(_ value: String) { #expect(!Files.valid(value)) }
+
+@Test func templatesAndConflicts() throws {
+    try temporaryFolder { folder in
+        for (name, next) in [("notes.md", "notes 2.md"), (".env", ".env 2"), ("LICENSE", "LICENSE 2")] {
+            let url = try Files.create(in: folder, name: name)
+            try Data("original".utf8).write(to: url)
+            #expect(throws: (any Error).self) { try Files.create(in: folder, name: name) }
+            #expect(try Files.create(in: folder, name: name, numbered: true).lastPathComponent == next)
+            #expect(try String(contentsOf: url, encoding: .utf8) == "original")
+        }
+    }
+}
+
+@Test func exclusiveMove() throws {
+    try temporaryFolder { folder in
+        let destination = try Files.create(in: folder, name: "target", directory: true)
+        let file = try Files.create(in: folder, name: "item")
+        let item = try Item(file)
+        try Files.create(in: destination, name: "item")
+        #expect(throws: (any Error).self) { try item.move(into: destination) }
+        try item.verify()
+        let other = try Files.create(in: folder, name: "other", directory: true)
+        try item.move(into: other)
+        #expect(FileManager.default.fileExists(atPath: other.appendingPathComponent("item").path))
+        try Files.create(in: folder, name: "item")
+        #expect(throws: (any Error).self) { try item.verify() }
+        #expect(throws: (any Error).self) { try Item(folder).move(into: other) }
+    }
+}
+
+@Test func escaping() {
+    #expect(Applications.escaped("/a b/'$") == "'/a b/'\\''$'")
+}
+
+@Test func releaseChecks() {
+    let digest = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  test.dmg"
+    #expect(Release.matches(data: Data(), name: "test.dmg", manifest: digest))
+    #expect(!Release.matches(data: Data([1]), name: "test.dmg", manifest: digest))
+    #expect(!Release.matches(data: Data(), name: "other.dmg", manifest: digest))
+    #expect(Release.newer("0.10.0", than: "0.9.1"))
+    #expect(!Release.newer("../1.1", than: "0.9.1"))
+}
+
+@Test func translations() throws {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+    let source = root.appendingPathComponent("src")
+    let files = try #require(FileManager.default.enumerator(at: source, includingPropertiesForKeys: nil))
+    let empty = try NSRegularExpression(pattern: #"label\(\s*""|label\("[^"]*",\s*"""#)
+    for case let url as URL in files where url.pathExtension == "swift" {
+        let text = try String(contentsOf: url, encoding: .utf8)
+        #expect(empty.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) == nil)
+    }
+    for locale in ["en", "tr"] {
+        let path = source.appendingPathComponent("App/\(locale).lproj/InfoPlist.strings")
+        let data = try Data(contentsOf: path)
+        let values = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: String]
+        #expect(values?["NSAppleEventsUsageDescription"]?.isEmpty == false)
+    }
+}

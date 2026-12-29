@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+case ${1:-status} in
+  status) pluginkit -m -A -D -i com.dogukannparlak.FinderContextTools.Sync ;;
+  enable) open 'x-apple.systempreferences:com.apple.LoginItems-Settings.extension' ;;
+  *) echo "Usage: scripts/fct [status|enable]"; exit 2 ;;
+esac

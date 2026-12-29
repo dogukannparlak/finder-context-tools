@@ -1,0 +1,13 @@
+name: macOS
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen swiftlint
+      - run: swiftlint lint --strict
+      - run: scripts/build.sh build
+      - run: scripts/build.sh test

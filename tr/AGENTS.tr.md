@@ -11,11 +11,12 @@ Finder sağ tık menüsü işlemleri için bir macOS aracı (`FinderSync` uzant�
 - İngilizce belgeler depo kökünde (`README.md`, `future.md`, `AGENTS.md`, `CHANGELOG.md`) ve `docs/` altında (`docs/similar-apps.md`, `docs/references/`) yer alır.
 - Türkçe eşler `tr/` klasöründe (`tr/*.tr.md`) tutulur ve her belgenin üstünde dil geçiş bağlantısı bulunur.
 
-## Proje aşaması
+## Ortam ve komutlar
 
-- Depo tasarım ve araştırma belgelerini içerir.
-- Uygulama geliştirme istendiğinde uygulama, `FinderSync` uzantısı ve test hedeflerini ekle.
-- Hedefler oluşturulduğunda derleme, çalıştırma ve test komutlarını belgele.
+- macOS 15+, Swift 6, XcodeGen. Kaynaklar `src/App`, `src/Extension`, `src/Shared` ve `tests` altında.
+- `scripts/build.sh build`, `scripts/build.sh test`, `swiftlint lint --strict`. İlk kurulum ve açılış için `scripts/build.sh run`.
+- macos-uygulamasi ve write-swift tercihlerini uygula. Üretilen Xcode projesi ve plist dosyaları yerine `project.yml` düzenlenir. Sürüm kaynağı `VERSION`.
+- Silme ve taşıma testlerinde yalnızca testin oluşturduğu geçici öğeleri kullan. Finder’da canlı kontrol gerektiren adımları yol haritasında belirt.
 
 ## Katkılar
 

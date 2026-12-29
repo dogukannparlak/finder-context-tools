@@ -11,11 +11,12 @@ A macOS utility (`FinderSync` extension + Settings window) for Finder context-me
 - English docs live at the repository root (`README.md`, `future.md`, `AGENTS.md`, `CHANGELOG.md`) and under `docs/` (`docs/similar-apps.md`, `docs/references/`).
 - Turkish counterparts live under `tr/` (`tr/*.tr.md`) with cross-language links at the top of each document.
 
-## Project phase
+## Environment and commands
 
-- The repository contains design and research documents.
-- Add app, `FinderSync` extension, and test targets when implementation is requested.
-- Document build, run, and test commands once those targets exist.
+- macOS 15+, Swift 6, XcodeGen. Sources live in `src/App`, `src/Extension`, `src/Shared` and `tests`.
+- Run `scripts/build.sh build`, `scripts/build.sh test` and `swiftlint lint --strict`. Use `scripts/build.sh run` for first installation and launch.
+- Follow macos-uygulamasi and write-swift. Edit `project.yml` for generated project and plist changes. Read the version from `VERSION`.
+- Test deletion and moves only on disposable test fixtures. Identify pending live Finder checks in the roadmap.
 
 ## Contributions
 

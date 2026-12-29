@@ -6,6 +6,8 @@
 
 ### Added
 
+- Swift 6 app, 11 Finder commands, bilingual Settings, Swift Testing, macOS CI and SHA-256 verified DMG updates.
+
 - Initial repository structure and bilingual READMEs.
 - Design notes for Copy Path, New File, Open With, and Open Terminal.
 - Context-menu layout and interaction details for each Finder selection.

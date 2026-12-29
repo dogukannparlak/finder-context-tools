@@ -6,6 +6,8 @@
 
 ### Eklenenler
 
+- Swift 6 uygulaması, 11 Finder komutu, iki dilli Ayarlar, Swift Testing, macOS CI ve SHA-256 doğrulamalı DMG güncelleme akışı.
+
 - İlk depo yapısı ve iki dilli README dosyaları.
 - Yolu Kopyala, Yeni Dosya, Şununla Aç ve Terminal Aç için tasarım notları.
 - Her Finder seçimi için sağ tık menüsü yerleşimi ve etkileşim ayrıntıları.
