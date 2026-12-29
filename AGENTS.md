@@ -16,6 +16,7 @@ A macOS utility (`FinderSync` extension + Settings window) for Finder context-me
 - Regenerate `src/App/AppIcon.icns` after editing `docs/logo.svg` with `brew install librsvg` and `scripts/icon.sh`.
 - `scripts/build.sh preview` isolates the bundle identity and App Group. Keep the installed release intact during previews. Blank Office documents live under `src/App/Blanks`.
 - macOS 15+, Swift 6, XcodeGen. Sources live in `src/App`, `src/Extension`, `src/Shared` and `tests`.
+- Keep shared app and Finder strings in sync in `src/Localization/{en,tr}.lproj/Localizable.strings`. Permission strings live under `src/App`.
 - Run `scripts/build.sh build`, `scripts/build.sh test` and `swiftlint lint --strict`. Use `scripts/build.sh run` for first installation and launch.
 - Follow macos-uygulamasi and write-swift. Edit `project.yml` for generated project and plist changes. Read the version from `VERSION`.
 - Test deletion and moves only on disposable test fixtures. Identify pending live Finder checks in the roadmap.

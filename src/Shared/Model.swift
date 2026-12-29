@@ -3,10 +3,6 @@ import OSLog
 
 package let log = Logger(subsystem: "com.dogukannparlak.FinderContextTools", category: "Actions")
 
-package func label(_ english: String, _ turkish: String) -> String {
-    Locale.preferredLanguages.first?.hasPrefix("tr") == true ? turkish : english
-}
-
 package enum Context: String, Codable {
     case file, folder, background
 
@@ -22,17 +18,17 @@ package enum Command: String, Codable, CaseIterable, Sendable {
 
     package var title: String {
         switch self {
-        case .openWith: label("Open With", "Birlikte Aç")
-        case .copy: label("Copy Path", "Yolu Kopyala")
-        case .newFile: label("New", "Yeni")
-        case .newFolder: label("New Folder Inside…", "İçinde Yeni Klasör…")
-        case .terminal: label("Open Terminal", "Terminal Aç")
-        case .parent: label("Go to Parent Folder", "Üst Klasöre Git")
-        case .cut: label("Cut", "Kes")
-        case .paste: label("Move Cut Item Here", "Kesilen Öğeyi Buraya Taşı")
-        case .favorite: label("Move to Favorite", "Sık Kullanılana Taşı")
-        case .hidden: label("Show/Hide Hidden Files", "Gizli Dosyaları Göster/Gizle")
-        case .delete: label("Delete Permanently…", "Kalıcı Olarak Sil…")
+        case .openWith: label("Open With")
+        case .copy: label("Copy Path")
+        case .newFile: label("New")
+        case .newFolder: label("New Folder Inside…")
+        case .terminal: label("Open Terminal")
+        case .parent: label("Go to Parent Folder")
+        case .cut: label("Cut")
+        case .paste: label("Move Cut Item Here")
+        case .favorite: label("Move to Favorite")
+        case .hidden: label("Show/Hide Hidden Files")
+        case .delete: label("Delete Permanently…")
         }
     }
 
@@ -51,6 +47,12 @@ package struct Rule: Codable {
 }
 
 package struct Preferences: Codable {
+    private var preferredLanguage: String?
+    package var language: AppLanguage {
+        get { preferredLanguage.flatMap(AppLanguage.init(rawValue:)) ?? .system }
+        set { preferredLanguage = newValue.rawValue }
+    }
+
     package var disabled: Set<Command> = [.delete]
     package var terminal = "com.apple.Terminal"
     package var pinned: [URL] = []

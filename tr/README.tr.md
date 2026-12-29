@@ -10,6 +10,8 @@ Uygulama yol kopyalama (tam yol, kaçışlı yol veya yalnızca ad), dosya (kay�
 
 ## Yeni menüsü önizlemesi
 
+**Genel → Dil** bölümünden Sistem, Türkçe veya English seçin. Sistem seçeneği macOS’in birincil dili Türkçeyse Türkçe, diğer durumlarda İngilizce kullanır. Seçim ayarlara hemen, Finder’a bir sonraki sağ tıklamada yansır. Mevcut dosya ve şablon adları korunur.
+
 1. `scripts/build.sh preview` ile ayrı uygulamayı açın. **Genel → Uzantıları Yönet** bölümünde Finder Context Tools Preview’ı etkinleştirin.
 2. Finder’da klasöre veya boş alana sağ tıklayıp **➕ Yeni → Kod Dosyası → Python** seçin. Alternatif olarak **Yeni → Klasörde Dene** ile hedef seçin.
 3. Adı en son verin. Finder’da otomatik adlandırma için önizlemeye Erişilebilirlik ve Finder Otomasyon izni gerekir. Alan açılmazsa seçili öğede Return’e basın. Esc varsayılan adı korur. Noktayla başlayan öğeler Finder’da gizli olabilir.

@@ -90,12 +90,22 @@ func invalidNames(_ value: String) { #expect(!Files.valid(value)) }
     let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
     let source = root.appendingPathComponent("src")
     let files = try #require(FileManager.default.enumerator(at: source, includingPropertiesForKeys: nil))
-    let empty = try NSRegularExpression(pattern: #"label\(\s*""|label\("[^"]*",\s*"""#)
+    let pattern = try NSRegularExpression(pattern: #"\blabel\("([^"]+)"\)"#)
+    var keys = Set<String>()
     for case let url as URL in files where url.pathExtension == "swift" {
         let text = try String(contentsOf: url, encoding: .utf8)
-        #expect(empty.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) == nil)
+        for match in pattern.matches(in: text, range: NSRange(text.startIndex..., in: text)) {
+            keys.insert((text as NSString).substring(with: match.range(at: 1)))
+        }
     }
+    #expect(keys.contains("Language"))
     for locale in ["en", "tr"] {
+        let catalog = source.appendingPathComponent("Localization/\(locale).lproj/Localizable.strings")
+        let plist = try PropertyListSerialization.propertyList(from: Data(contentsOf: catalog), format: nil)
+        let strings = try #require(plist as? [String: String])
+        #expect(Set(strings.keys) == keys)
+        #expect(strings.values.allSatisfy { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
+        #expect(strings["New"] == (locale == "tr" ? "Yeni" : "New"))
         let path = source.appendingPathComponent("App/\(locale).lproj/InfoPlist.strings")
         let data = try Data(contentsOf: path)
         let values = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: String]
@@ -127,4 +137,18 @@ func rejectInvalidOrOldVersions(_ version: String) {
         try Installer.swap(installed, candidate)
         #expect(try String(contentsOf: installed, encoding: .utf8) == "previous")
     }
+}
+
+@Test func languageSelection() throws {
+    #expect(AppLanguage.system.code(preferred: ["tr-TR"]) == "tr")
+    #expect(AppLanguage.system.code(preferred: ["en-US", "tr"]) == "en")
+    #expect(AppLanguage.system.code(preferred: ["fr"]) == "en")
+    #expect(AppLanguage.system.code(preferred: []) == "en")
+    #expect(AppLanguage.english.code(preferred: ["tr"]) == "en")
+    #expect(AppLanguage.turkish.code(preferred: ["en"]) == "tr")
+    var prefs = Preferences()
+    #expect(prefs.language == .system)
+    prefs.language = .turkish
+    let data = try JSONEncoder().encode(prefs)
+    #expect(try JSONDecoder().decode(Preferences.self, from: data).language == .turkish)
 }

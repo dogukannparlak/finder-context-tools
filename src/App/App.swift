@@ -14,6 +14,11 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
 
     @Published var prefs = Preferences() {
         didSet {
+            if prefs.language != oldValue.language {
+                prefs.language.apply()
+                configureMenu()
+                window?.title = windowTitle
+            }
             do { try Store.save(prefs) } catch { present(error) }
         }
     }
@@ -28,18 +33,26 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         do { prefs = try Store.read() } catch { present(error) }
+        configureMenu()
+    }
+
+    private var windowTitle: String {
+        Build.preview ? "Finder Context Tools · " + label("Preview") : "Finder Context Tools"
+    }
+
+    private func configureMenu() {
         let main = NSMenu()
         let menu = NSMenu()
         main.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = menu
-        menu.addItem(withTitle: label("Settings…", "Ayarlar…"), action: #selector(settings), keyEquivalent: ",")
+        menu.addItem(withTitle: label("Settings…"), action: #selector(settings), keyEquivalent: ",")
             .target = self
-        menu.addItem(withTitle: label("Quit", "Çık"), action: #selector(NSApplication.terminate(_:)),
+        menu.addItem(withTitle: label("Quit"), action: #selector(NSApplication.terminate(_:)),
                      keyEquivalent: "q")
-        let edit = NSMenu(title: label("Edit", "Düzen"))
+        let edit = NSMenu(title: label("Edit Menu Title"))
         main.addItem(withTitle: edit.title, action: nil, keyEquivalent: "").submenu = edit
-        for (title, selector, key) in [(label("Cut", "Kes"), "cut:", "x"), (label("Copy", "Kopyala"), "copy:", "c"),
-                                        (label("Paste", "Yapıştır"), "paste:", "v"),
-                                        (label("Select All", "Tümünü Seç"), "selectAll:", "a")] {
+        for (title, selector, key) in [(label("Cut"), "cut:", "x"), (label("Copy"), "copy:", "c"),
+                                        (label("Paste"), "paste:", "v"),
+                                        (label("Select All"), "selectAll:", "a")] {
             edit.addItem(withTitle: title,
                          action: NSSelectorFromString(selector), keyEquivalent: key)
         }
@@ -59,7 +72,7 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
     @objc func settings() {
         if window == nil {
             let panel = NSWindow(contentViewController: NSHostingController(rootView: PreferencesView(model: self)))
-            panel.title = Build.preview ? "Finder Context Tools · Preview" : "Finder Context Tools"
+            panel.title = windowTitle
             panel.isReleasedWhenClosed = false
             panel.center()
             window = panel

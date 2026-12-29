@@ -63,9 +63,9 @@ extension Controller {
         alert.alertStyle = .critical
         alert.messageText = Command.delete.title
         alert.informativeText = item.url.path + "\n\n" +
-            label("This bypasses Trash and cannot be undone.", "Çöp Sepeti atlanır. Bu işlem geri alınamaz.")
-        alert.addButton(withTitle: label("Cancel", "Vazgeç"))
-        alert.addButton(withTitle: label("Delete Permanently", "Kalıcı Olarak Sil")).hasDestructiveAction = true
+            label("This bypasses Trash and cannot be undone.")
+        alert.addButton(withTitle: label("Cancel"))
+        alert.addButton(withTitle: label("Delete Permanently")).hasDestructiveAction = true
         guard alert.runModal() == .alertSecondButtonReturn, !prefs.disabled.contains(.delete) else { return }
         try item.verify()
         try FileManager.default.removeItem(at: item.url)
@@ -102,7 +102,7 @@ extension Controller {
         if let failure {
             throw NSError(domain: "Finder", code: 1, userInfo: [
                 NSLocalizedDescriptionKey: failure[NSAppleScript.errorMessage] as? String ??
-                    label("Check permissions.", "Otomasyon ve Erişilebilirlik izinlerini kontrol edin.")
+                    label("Check permissions.")
             ])
         }
     }

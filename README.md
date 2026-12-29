@@ -10,6 +10,8 @@ The app supports copying paths (full, shell-escaped, or name only), creating fil
 
 ## New menu preview
 
+Choose System, Türkçe or English in **General → Language**. System uses Turkish when the primary macOS language is Turkish and English otherwise. Settings change immediately and Finder updates on the next right-click. Existing files and template names stay unchanged.
+
 1. Run `scripts/build.sh preview` and enable Finder Context Tools Preview in **General → Manage Extensions**.
 2. Right-click a folder or its background and select **➕ New → Code File → Python**. Alternatively use **New → Try in Folder** in the preview.
 3. Name the file last. Automatic naming needs Accessibility and Finder Automation permissions for the preview. Press Return on the selected item if editing does not start. Escape keeps the default name. Finder may hide names starting with a dot.

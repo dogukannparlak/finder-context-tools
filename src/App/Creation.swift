@@ -29,12 +29,12 @@ extension Controller {
             let panel = NSOpenPanel()
             panel.canChooseFiles = true
             panel.canChooseDirectories = true
-            panel.message = label("Choose the original item", "Kısayolun hedefini seçin")
+            panel.message = label("Choose the original item")
             NSApp.activate()
             guard panel.runModal() == .OK, let original = panel.url else { return }
             let bookmark = try original.bookmarkData(options: .suitableForBookmarkFile,
                                                      includingResourceValuesForKeys: nil, relativeTo: nil)
-            let name = original.lastPathComponent + label(" alias", " kısayolu")
+            let name = original.lastPathComponent + label("Alias Suffix")
             url = try Files.publish(in: folder, name: name) { target in
                 try URL.writeBookmarkData(bookmark, to: target)
             }

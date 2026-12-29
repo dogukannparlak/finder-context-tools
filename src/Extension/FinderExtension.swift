@@ -31,6 +31,7 @@ final class FinderExtension: FIFinderSync {
         }
         log.debug("Finder menu \(context.rawValue, privacy: .public) \(url.path, privacy: .private)")
         let prefs = (try? Store.read()) ?? Preferences()
+        prefs.language.apply()
         requests.removeAll(keepingCapacity: true)
         let menu = NSMenu()
         for command in Command.allCases where prefs.visible(command, at: url, in: context) {
@@ -51,15 +52,15 @@ final class FinderExtension: FIFinderSync {
         }
         switch command {
         case .copy:
-            add(label("Full Path", "Tam Yol"), url.path, to: sub)
-            add(label("Shell-Escaped Path", "Kabuk İçin Kaçışlı Yol"), Applications.escaped(url.path), to: sub)
-            add(label("Name Only", "Yalnızca Ad"), url.lastPathComponent, to: sub)
+            add(label("Full Path"), url.path, to: sub)
+            add(label("Shell-Escaped Path"), Applications.escaped(url.path), to: sub)
+            add(label("Name Only"), url.lastPathComponent, to: sub)
         case .openWith:
             for app in Applications.options(url, pins: prefs.pinned) {
                 add(Applications.name(app), app.path, to: sub)
             }
             sub.addItem(.separator())
-            add(label("Other…", "Diğer…"), to: sub)
+            add(label("Other…"), to: sub)
         case .newFile:
             let title = "➕ " + command.title
             let parent = menu.addItem(withTitle: title, action: nil, keyEquivalent: "")
@@ -70,7 +71,7 @@ final class FinderExtension: FIFinderSync {
             return
         case .favorite:
             for folder in prefs.favorites { add(folder.path, folder.path, to: sub) }
-            if prefs.favorites.isEmpty { add(label("Add Destination…", "Hedef Ekle…"), to: sub) }
+            if prefs.favorites.isEmpty { add(label("Add Destination…"), to: sub) }
         default:
             add(command.title, to: menu)
             return

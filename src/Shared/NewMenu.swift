@@ -5,10 +5,10 @@ package enum NewGroup: String, Codable, CaseIterable, Sendable {
 
     package var title: String {
         switch self {
-        case .main: label("New", "Yeni")
-        case .code: label("Code File", "Kod Dosyası")
-        case .config: label("Configuration File", "Yapılandırma Dosyası")
-        case .templates: label("My Templates", "Şablonlarım")
+        case .main: label("New")
+        case .code: label("Code File")
+        case .config: label("Configuration File")
+        case .templates: label("My Templates")
         }
     }
 
@@ -37,31 +37,33 @@ package struct NewEntry: Identifiable, Sendable {
     }
 
     private static func file(_ ext: String, _ name: String, _ group: NewGroup = .main) -> Self {
-        let base = label("New ", "Yeni ") + name
+        let base = label("New Item Prefix") + name
         return Self(id: ext, title: name, group: group, filename: base + "." + ext)
     }
 
-    static let types: [Self] = [
-        Self(id: "folder", title: label("Folder", "Klasör"), group: .main,
-             filename: label("New Folder", "Yeni Klasör"), symbol: "folder"),
-        Self(id: "alias", title: label("Alias…", "Kısayol (Alias)…"), group: .main,
-             filename: "", symbol: "arrowshape.turn.up.right"),
-        file("txt", label("Text Document", "Metin Belgesi")),
-        file("md", "Markdown"),
-        file("docx", label("Word Document", "Word Belgesi")),
-        file("xlsx", label("Excel Workbook", "Excel Çalışma Kitabı")),
-        file("pptx", label("PowerPoint Presentation", "PowerPoint Sunusu")),
-        file("py", "Python", .code), file("swift", "Swift", .code),
-        file("js", "JavaScript", .code), file("ts", "TypeScript", .code),
-        file("html", "HTML", .code), file("css", "CSS", .code),
-        file("c", "C", .code), file("cpp", "C++", .code), file("java", "Java", .code),
-        file("sh", "Shell Script", .code), file("ipynb", "Jupyter Notebook", .code),
-        file("sql", "SQL", .code), file("json", "JSON", .config),
-        file("yaml", "YAML", .config), file("toml", "TOML", .config),
-        file("xml", "XML", .config), file("csv", "CSV", .config),
-        file("zip", label("ZIP Archive", "ZIP Arşivi"))
-    ] + [".env", ".gitignore", "Dockerfile", "Makefile"].map {
-        Self(id: $0, title: $0, group: .config, filename: $0)
+    static var types: [Self] {
+        [
+            Self(id: "folder", title: label("Folder"), group: .main,
+                 filename: label("New Folder"), symbol: "folder"),
+            Self(id: "alias", title: label("Alias…"), group: .main,
+                 filename: "", symbol: "arrowshape.turn.up.right"),
+            file("txt", label("Text Document")),
+            file("md", "Markdown"),
+            file("docx", label("Word Document")),
+            file("xlsx", label("Excel Workbook")),
+            file("pptx", label("PowerPoint Presentation")),
+            file("py", "Python", .code), file("swift", "Swift", .code),
+            file("js", "JavaScript", .code), file("ts", "TypeScript", .code),
+            file("html", "HTML", .code), file("css", "CSS", .code),
+            file("c", "C", .code), file("cpp", "C++", .code), file("java", "Java", .code),
+            file("sh", "Shell Script", .code), file("ipynb", "Jupyter Notebook", .code),
+            file("sql", "SQL", .code), file("json", "JSON", .config),
+            file("yaml", "YAML", .config), file("toml", "TOML", .config),
+            file("xml", "XML", .config), file("csv", "CSV", .config),
+            file("zip", label("ZIP Archive"))
+        ] + [".env", ".gitignore", "Dockerfile", "Makefile"].map {
+            Self(id: $0, title: $0, group: .config, filename: $0)
+        }
     }
 
     static func template(_ name: String) -> Self {

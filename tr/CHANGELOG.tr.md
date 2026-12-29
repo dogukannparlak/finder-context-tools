@@ -4,6 +4,8 @@
 
 ## [Yayımlanmamış]
 
+- **Genel → Dil** seçimi uygulama ve Finder komutları için Sistem, Türkçe ve English seçeneklerini sunar.
+
 - **➕ Yeni**, **Yeni Dosya** komutunun yerini aldı. Eski pencere **Özel Dosya…** olarak bu alt menüye taşındı.
 
 - **Yeni** menüsüyle önce tür seçimi, sonra Finder’da adlandırma. Klasör, kısayol, Office, ZIP, kod ve yapılandırma dosyaları, sıralama, sabitleme ve içerikli şablonlar. Ayrı önizleme eklendi.

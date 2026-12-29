@@ -25,7 +25,7 @@ targets:
   FinderContextTools:
     type: application
     platform: macOS
-    sources: [src/App]
+    sources: [src/App, src/Localization]
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.dogukannparlak.FinderContextTools$(FCT_SUFFIX)
       CODE_SIGN_ENTITLEMENTS: config/App.entitlements
@@ -47,7 +47,7 @@ targets:
   FinderIntegration:
     type: app-extension
     platform: macOS
-    sources: [src/Extension]
+    sources: [src/Extension, src/Localization]
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.dogukannparlak.FinderContextTools$(FCT_SUFFIX).Sync
       CODE_SIGN_ENTITLEMENTS: config/Extension.entitlements

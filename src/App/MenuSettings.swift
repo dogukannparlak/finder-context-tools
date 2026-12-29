@@ -16,7 +16,7 @@ struct MenuSettings: View {
         VStack(spacing: 12) {
             Picker("", selection: $model.menuGroup) {
                 ForEach(NewGroup.allCases, id: \.self) { group in
-                    Text(group == .main ? label("Top Level", "Ana Menü") : group.title).tag(group)
+                    Text(group == .main ? label("Top Level") : group.title).tag(group)
                 }
             }.pickerStyle(.segmented).labelsHidden()
             List {
@@ -26,19 +26,19 @@ struct MenuSettings: View {
             }
             .listStyle(.bordered)
             HStack {
-                Menu(label("Add", "Ekle"), systemImage: "plus") {
-                    Button(label("File Type…", "Dosya Türü…")) { model.beginEntry(template: false) }
-                    Button(label("Template…", "Şablon…")) { model.beginEntry(template: true) }
+                Menu(label("Add"), systemImage: "plus") {
+                    Button(label("File Type…")) { model.beginEntry(template: false) }
+                    Button(label("Template…")) { model.beginEntry(template: true) }
                 }.fixedSize()
                 Spacer()
-                Button(label("Try in Folder…", "Klasörde Dene…"), systemImage: "folder") { model.tryMenu() }
+                Button(label("Try in Folder…"), systemImage: "folder") { model.tryMenu() }
             }
             HStack {
-                Label(trusted ? label("Accessibility allowed", "Erişilebilirlik izni açık")
-                      : label("Manual naming · Return", "Elle adlandırma · Return"),
+                Label(trusted ? label("Accessibility allowed")
+                      : label("Manual naming · Return"),
                       systemImage: trusted ? "checkmark.circle" : "keyboard")
                 Spacer()
-                Button(label("Naming permissions…", "Adlandırma izinleri…")) {
+                Button(label("Naming permissions…")) {
                     let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
                     trusted = AXIsProcessTrustedWithOptions(options)
                     let path = "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
@@ -47,8 +47,7 @@ struct MenuSettings: View {
                     }
                 }
             }.font(.callout)
-            Text(label("Drag to reorder. Pin items to the top level. Press Return in Finder if naming is inactive.",
-                       "Sürükleyip sıralayın. Raptiye ana menüye sabitler. Ad alanı açılmazsa Return’e basın."))
+            Text(label("Drag to reorder. Pin items to the top level. Press Return in Finder if naming is inactive."))
                 .font(.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding()
@@ -68,22 +67,22 @@ struct MenuSettings: View {
             }
             Spacer()
             if let custom = model.prefs.layout.custom.first(where: { $0.id == entry.id }) {
-                Button(label("Edit", "Düzenle"), systemImage: "pencil") { model.editor = custom }
-                Button(label("Remove", "Kaldır"), systemImage: "minus.circle") { remove(entry) }
+                Button(label("Edit"), systemImage: "pencil") { model.editor = custom }
+                Button(label("Remove"), systemImage: "minus.circle") { remove(entry) }
             } else if entry.group == .templates {
-                Button(label("Edit", "Düzenle"), systemImage: "pencil") {
+                Button(label("Edit"), systemImage: "pencil") {
                     var draft = CustomEntry(title: entry.title, filename: entry.filename, group: .templates,
                                             symbol: nil, text: nil)
                     draft.id = entry.id
                     model.editor = draft
                 }
                 if model.prefs.templates.contains(entry.filename) {
-                    Button(label("Remove", "Kaldır"), systemImage: "minus.circle") { remove(entry) }
+                    Button(label("Remove"), systemImage: "minus.circle") { remove(entry) }
                 }
             }
             if entry.group != .main {
                 let pinned = model.prefs.layout.pinned.contains(entry.id)
-                Button(pinned ? label("Unpin", "Sabitlemeyi Kaldır") : label("Pin", "Sabitle"),
+                Button(pinned ? label("Unpin") : label("Pin"),
                        systemImage: pinned ? "pin.fill" : "pin") {
                     if pinned {
                         model.prefs.layout.pinned.remove(entry.id)
@@ -92,7 +91,7 @@ struct MenuSettings: View {
                     }
                 }.foregroundStyle(pinned ? Color.accentColor : Color.secondary)
             }
-            Toggle(label("Visible", "Görünür"), isOn: Binding(get: {
+            Toggle(label("Visible"), isOn: Binding(get: {
                 !model.prefs.layout.hidden.contains(entry.id)
             }, set: { enabled in
                 if enabled {
@@ -145,27 +144,27 @@ private struct EntryEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(isTemplate ? label("Template", "Şablon") : label("File Type", "Dosya Türü")).font(.title2.bold())
+            Text(isTemplate ? label("Template") : label("File Type")).font(.title2.bold())
             Form {
                 if isTemplate {
-                    TextField(label("Filename", "Dosya adı"), text: $entry.filename, prompt: Text("Notes.md"))
+                    TextField(label("Filename"), text: $entry.filename, prompt: Text("Notes.md"))
                         .onChange(of: entry.filename) { _, name in entry.title = name }
                 } else {
-                    TextField(label("Menu name", "Menü adı"), text: $entry.title, prompt: Text("Rust"))
-                    TextField(label("Extension", "Uzantı"), text: Binding(get: {
+                    TextField(label("Menu name"), text: $entry.title, prompt: Text("Rust"))
+                    TextField(label("Extension"), text: Binding(get: {
                         entry.filename.split(separator: ".", maxSplits: 1).dropFirst().first.map(String.init) ?? ""
                     }, set: { value in
                         let ext = value.hasPrefix(".") ? String(value.dropFirst()) : value
-                        entry.filename = label("New File.", "Yeni Dosya.") + ext
+                        entry.filename = label("New File.") + ext
                     }), prompt: Text("rs"))
-                    Picker(label("Section", "Bölüm"), selection: $entry.group) {
+                    Picker(label("Section"), selection: $entry.group) {
                         ForEach([NewGroup.main, .code, .config], id: \.self) { group in
                             Text(group.title).tag(group)
                         }
                     }
                 }
-                Picker(label("Icon", "Simge"), selection: $entry.symbol) {
-                    Text(label("Automatic", "Otomatik")).tag(String?.none)
+                Picker(label("Icon"), selection: $entry.symbol) {
+                    Text(label("Automatic")).tag(String?.none)
                     ForEach(["doc", "star", "terminal", "hammer", "note", "book", "gear", "curlybraces"],
                             id: \.self) { symbol in
                         Label(symbol, systemImage: symbol).tag(Optional(symbol))
@@ -173,15 +172,15 @@ private struct EntryEditor: View {
                 }
             }
             if isTemplate && !binary {
-                Text(label("Initial content", "Başlangıç içeriği")).font(.headline)
+                Text(label("Initial content")).font(.headline)
                 TextEditor(text: Binding(get: { entry.text ?? "" }, set: { entry.text = $0 }))
                     .font(.system(.body, design: .monospaced)).frame(height: 160)
                     .border(.separator)
             }
             HStack {
                 Spacer()
-                Button(label("Cancel", "Vazgeç")) { dismiss() }.keyboardShortcut(.cancelAction)
-                Button(label("Save", "Kaydet")) { save() }
+                Button(label("Cancel")) { dismiss() }.keyboardShortcut(.cancelAction)
+                Button(label("Save")) { save() }
                     .disabled(!valid || (!isTemplate && !validSuffix)).keyboardShortcut(.defaultAction)
             }
         }.padding(24).frame(width: 440)

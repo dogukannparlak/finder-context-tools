@@ -12,7 +12,7 @@ extension NewEntry {
 }
 
 package enum NewMenu {
-    package static var customTitle: String { label("Custom File…", "Özel Dosya…") }
+    package static var customTitle: String { label("Custom File…") }
 
     package static func fill(_ menu: NSMenu, preferences: Preferences,
                              add: (String, String, NSMenu) -> Void) {
@@ -21,7 +21,7 @@ package enum NewMenu {
             target.items.last?.image = entry.icon
         }
         for entry in preferences.rows(in: .main) {
-            if entry.id == "txt", menu.items.last?.title == label("Alias…", "Kısayol (Alias)…") {
+            if entry.id == "txt", menu.items.last?.title == label("Alias…") {
                 menu.addItem(.separator())
             }
             insert(entry, into: menu)
@@ -37,14 +37,14 @@ package enum NewMenu {
             for entry in entries { insert(entry, into: submenu) }
             if group == .templates {
                 if !entries.isEmpty { submenu.addItem(.separator()) }
-                add(label("Add Template…", "Şablon Ekle…"), "/add", submenu)
-                add(label("Manage Templates…", "Şablonları Yönet…"), "/templates", submenu)
+                add(label("Add Template…"), "/add", submenu)
+                add(label("Manage Templates…"), "/templates", submenu)
             }
         }
         add(customTitle, "/custom", menu)
         menu.items.last?.image = NSImage(systemSymbolName: "doc.badge.gearshape", accessibilityDescription: nil)
         menu.addItem(.separator())
-        add(label("Edit Menu…", "Menüyü Düzenle…"), "/settings", menu)
+        add(label("Edit Menu…"), "/settings", menu)
         menu.items.last?.image = NSImage(systemSymbolName: "gearshape", accessibilityDescription: nil)
     }
 }

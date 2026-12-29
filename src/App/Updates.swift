@@ -52,7 +52,7 @@ enum Updates {
         let api = "https://api.github.com/repos/\(repository)/releases/latest"
         guard let info = try await fetch(api, allowMissing: true) else {
             if automatic { return }
-            alert.messageText = label("No published releases.", "Henüz yayımlanmış sürüm yok.")
+            alert.messageText = label("No published releases.")
             alert.runModal()
             return
         }
@@ -64,16 +64,15 @@ enum Updates {
         UserDefaults.standard.set(Date.now, forKey: "lastUpdateCheck")
         guard Release.newer(latest, than: version) else {
             if automatic { return }
-            alert.messageText = label("Up to date", "Uygulama güncel")
+            alert.messageText = label("Up to date")
             alert.runModal()
             return
         }
         NSApp.activate()
         alert.messageText = "Finder Context Tools \(latest)"
-        alert.informativeText = label("Download, verify, install and restart?",
-                                      "Güncelleme indirilip doğrulansın, kurulsun ve uygulama yeniden başlatılsın mı?")
-        alert.addButton(withTitle: label("Update and Restart", "Güncelle ve Yeniden Başlat"))
-        alert.addButton(withTitle: label("Cancel", "Vazgeç"))
+        alert.informativeText = label("Download, verify, install and restart?")
+        alert.addButton(withTitle: label("Update and Restart"))
+        alert.addButton(withTitle: label("Cancel"))
         guard alert.runModal() == .alertFirstButtonReturn else { return }
         do { try await install(tag: tag, latest: latest) } catch {
             NSApp.activate()
